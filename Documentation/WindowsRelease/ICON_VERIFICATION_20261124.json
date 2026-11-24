@@ -1,0 +1,49 @@
+{
+  "exe": "D:\\HK1nam4\\LapTrinhGame\\ECHOLAB\\EchoLab\\Builds\\Windows_Horror_20261124_173238\\EchoLab.exe",
+  "approved_png": "D:\\HK1nam4\\LapTrinhGame\\ECHOLAB\\EchoLab\\Documentation\\AppIcon_EchoLab_v2\\ECHO_LAB_Icon_1024.png",
+  "approved_horror_icon_embedded": true,
+  "groups": [
+    {
+      "group": 103,
+      "sizes": [
+        [
+          16,
+          16
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          192,
+          192
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "mean_rgb_error_to_approved_icon": 0.8471
+    }
+  ]
+}

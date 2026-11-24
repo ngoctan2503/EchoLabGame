@@ -1,0 +1,15 @@
+Created with built-in image_gen on 2026-11-24, editing the version 1 icon.
+Target: stronger horror identity, while retaining the time-loop/laboratory theme.
+Final prompt:
+
+Use case: style-transfer / horror application icon redesign.
+Asset: one finished square desktop executable icon for the original first-person horror puzzle game ECHO LAB.
+Input image: the old ECHO LAB icon is the edit target and a reference ONLY for its cyan laboratory identity, rounded-square footprint and broken time-loop motif. The user says it looks insufficiently scary. Substantially redesign the central subject and mood into unmistakable horror, while retaining an original coherent application icon. This must NOT be a menu or a poster.
+
+Create a striking close-up of ONE gaunt, inhuman laboratory apparition staring straight at the viewer from behind dark cracked observation glass. The pale ash-grey face fills most of the icon, with a strong simple silhouette: deeply sunken black eye sockets containing two small fiercely glowing blood-red pupils, an unnaturally elongated lower face and a wide black silent-scream mouth with only a few restrained irregular pale teeth. Stretch the facial proportions just enough to be disturbing. Photorealistic eerie skin with subtle dry fissures and dirty shadowed creases, no exposed anatomy or explicit gore. The character must look frightening and malicious, not sad, comical, cute, toy-like, or like a generic Halloween skull.
+
+Two extremely faint displaced cyan outlines of this SAME head trail just behind it on either side, like recorded temporal echoes. Keep them subordinate; one central face must dominate and read instantly at 48 pixels. A cracked, worn, dark industrial metal containment rim incorporates a subtle broken time-loop arc, with three thin cyan fracture marks suggesting the game's three Echoes. Remove the old bright corporate E monogram as the main subject. Keep the frame much less prominent than the threatening face. The blackness of the eye sockets and mouth should create an unforgettable horror silhouette.
+
+Lighting: deep blue-black darkness, cold cyan grazing light on one side of the face and a restrained red alarm glow on the other. Tiny red eyes are the strongest color focal point. Strong value contrast; keep enough of the pale face visible to be clearly frightening at small icon sizes, not an all-black invisible face. Premium serious horror-game key art compressed into an expertly composed app icon; tactile and grimy, not glossy chrome, not a clean software company logo. A few bold glass cracks only, no busy web of fine cracks.
+
+Square canvas, ideally 1024x1024. Compact dark rounded-square backing with genuine transparent alpha outside the tile. Safe padding around every outer edge. All effects confined within the tile, no external glow or shadow spilling into the transparent padding. No words, no typography, no title, no numbers, no operating-system shortcut arrows or badges, no watermark, no copied existing horror character, no collage, only ONE icon.

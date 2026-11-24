@@ -1,0 +1,25 @@
+{
+  "buildResult": "Succeeded",
+  "platform": "Windows x64",
+  "buildErrors": 0,
+  "buildWarnings": 0,
+  "enabledScenes": 9,
+  "levels": 8,
+  "approvedHorrorIconEmbedded": true,
+  "exe": "D:\\HK1nam4\\LapTrinhGame\\ECHOLAB\\EchoLab\\Builds\\Windows_Horror_20261124_173238\\EchoLab.exe",
+  "zip": "D:\\HK1nam4\\LapTrinhGame\\ECHOLAB\\EchoLab\\Builds\\Windows_Horror_20261124_173238.zip",
+  "smokeTest": [
+    "Opened the exported Windows executable",
+    "Main menu rendered",
+    "Level selection showed eight levels",
+    "Level 08 briefing loaded",
+    "Level 08 gameplay, HUD and loop timer rendered"
+  ],
+  "scope": "Startup and scene-loading smoke test; not a new full playthrough of every level.",
+  "runtimeDiagnostics": [
+    "Engine logged initial NavMesh agent placement messages during scene loading.",
+    "Engine logged a large-triangle collider diagnostic for Generator.",
+    "Unity online-config endpoint was unavailable; the local menu and level loaded."
+  ],
+  "testProcessClosed": true
+}

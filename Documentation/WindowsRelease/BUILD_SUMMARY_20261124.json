@@ -1,0 +1,23 @@
+{
+    "result": "Succeeded",
+    "outputExecutable": "Builds/Windows_Horror_20261124_173238/EchoLab.exe",
+    "completedAtUtc": "2026-11-24T10:37:42.2632643Z",
+    "totalSizeBytes": "210099047",
+    "durationSeconds": "240.3",
+    "totalErrors": 0,
+    "totalWarnings": 0,
+    "sceneCount": 9,
+    "scenes": [
+        "Assets/_EchoLab/Scenes/MainMenu.unity",
+        "Assets/_EchoLab/Scenes/Levels/Level01_TinhThuc.unity",
+        "Assets/_EchoLab/Scenes/Levels/Level02_DongDienCuoiCung.unity",
+        "Assets/_EchoLab/Scenes/Levels/Level03_TiengGoiTrongBongToi.unity",
+        "Assets/_EchoLab/Scenes/Levels/Level04_BuongCachLy.unity",
+        "Assets/_EchoLab/Scenes/Levels/Level05_NhungConSoBiCheGiau.unity",
+        "Assets/_EchoLab/Scenes/Levels/Level06_HanhLangAnhSang.unity",
+        "Assets/_EchoLab/Scenes/Levels/Level07_DuoiMucNuoc.unity",
+        "Assets/_EchoLab/Scenes/Levels/Level08_NguoiQuanSatGia.unity"
+    ],
+    "iconAsset": "Assets/Branding/ECHO_LAB_Icon_1024.png",
+    "iconSha256": "e085803f903e056985e0207f56938fd5483bd7df0674600ec409a69af0b8345c"
+}
