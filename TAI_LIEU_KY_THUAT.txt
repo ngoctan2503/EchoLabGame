@@ -1,0 +1,128 @@
+ECHO LAB — TÀI LIỆU KỸ THUẬT VÀ BẢO VỆ ĐỒ ÁN
+
+1. PHẠM VI
+Game 3D giải đố kinh dị góc nhìn thứ nhất, hai level: Tỉnh thức và Dòng điện cuối cùng.
+Ba scene trong Build Settings: MainMenu, Level01_TinhThuc và Level02_DongDienCuoiCung. MainMenu là điểm vào mặc định.
+Bản map gốc được giữ thành Level01_Blockout; FpsTest giữ nguyên.
+Các quyết định cụ thể hóa kịch bản: 90 giây/vòng, tối đa ba Echo, chủ động reset bằng R,
+giữ vị trí cuối bản ghi, hỗ trợ người mới bật mặc định, có hướng dẫn và gợi ý lời giải.
+
+2. VÒNG ĐỜI GAME
+Menu → Level01_TinhThuc/Briefing → Playing → Rewinding → Playing.
+Playing có thể chuyển sang Paused, Help hoặc Journal; đồng hồ và replay đều dừng.
+Bị phát hiện → Scare (0,72 giây) → Playing/truy đuổi. Hồi chiêu hù phát hiện 14 giây.
+Bị bắt → Scare (1,35 giây) → GameOver → Retry, giữ các bản ghi hoàn chỉnh và bỏ bản ghi đang dở.
+Scare đặt Time.timeScale = 0: dừng AI, đồng hồ và replay; hiệu ứng dùng unscaledDeltaTime.
+Nguồn + thẻ + A + B → đồng bộ terminal → mở cửa thoát → Victory.
+Về menu/chơi mới tạo phiên chơi mới. Chỉ cài đặt cá nhân được lưu qua PlayerPrefs.
+
+3. CÁC THÀNH PHẦN
+FirstPersonController: CharacterController, Input System, trọng lực, khóa chuột, di chuyển chéo giới hạn tốc độ.
+FlashlightController: InputAction phím F, bật/tắt Light, dùng chung điều kiện nhận input của Player.
+EchoGame: trạng thái game, đồng hồ, registry thiết bị, inventory, lịch sử Echo và reset thế giới.
+LoopRecording: dữ liệu frame và sự kiện, độc lập với recorder đang ghi.
+EchoPlayback: nội suy vị trí/rotation, thực hiện sự kiện đúng timestamp, giữ frame cuối.
+LoopInteractable: generator, keycard, reader, alarm, terminal, journal.
+LoopPlate: kiểm tra vị trí chân người chơi/Echo trong hệ tọa độ bàn đạp, không lệ thuộc thứ tự callback Trigger.
+LoopDoor: cửa trượt và collider chắn lối, điều kiện nguồn/thẻ, bàn đạp hoặc mở lối thoát.
+MonsterBrain: NavMeshAgent, tuần tra/điều tra/truy đuổi/tìm kiếm, nghe âm thanh và kiểm tra che khuất tầm nhìn.
+EchoHUD: Canvas/uGUI, InputSystemUIInputModule, menu, hướng dẫn, cài đặt, HUD, tư liệu và kết thúc.
+EchoAudio: pool AudioSource 3D; hòa trộn nền, lớp căng thẳng và lớp truy đuổi theo trạng thái AI/vị trí/thời gian.
+HorrorAudioProfile: ScriptableObject lưu 10 clip, âm lượng, thời lượng hù và hồi chiêu theo từng level.
+PlayerJumpscare: sinh vật 3D trước camera, ánh sáng riêng, lunge, rung nhẹ, tối viền và một nháy đỏ ngắn.
+Camera overlay URP dành cho màn hù và nền tối giúp nhân vật không bị tường/quái vật trong thế giới che khuất.
+Ẩn tay người chơi khi hù; khôi phục FOV/góc camera/tay/điều khiển sau hù hoặc reset.
+AtmospherePulse: biến thiên cường độ đèn, nhấp nháy có kiểm soát ở khu cách ly.
+WorldSignage: cập nhật font atlas cho biển chỉ dẫn có depth test trong URP.
+
+4. THUẬT TOÁN GHI VÀ PHÁT LẠI
+Khoảng lấy mẫu mục tiêu 0,05 giây (20 Hz). Mỗi frame chứa:
+time, position, rotation, pitch, sprinting.
+Tương tác thành công ghi một EchoEvent gồm time và targetId ổn định.
+Không ghi các lần tương tác bị từ chối. Không sao chép inventory thẻ từ cho Echo.
+Khi phát lại, con trỏ frame đi tăng dần; vị trí Lerp, rotation Slerp, pitch LerpAngle.
+Sự kiện dùng vòng while để xử lý đủ các mốc nếu một frame bị chậm.
+Sau timestamp cuối, dùng nguyên frame cuối để Echo tiếp tục giữ bàn đạp.
+Reset con trỏ frame và event ở đầu vòng; không xóa dữ liệu các bản ghi đã hoàn thành.
+
+5. RESET CÓ THỨ TỰ
+Đóng trạng thái input và dừng đồng hồ khi vào Rewinding.
+Chốt frame cuối và giữ object LoopRecording riêng nếu còn slot.
+Reset nguồn, inventory, cửa, thiết bị, bàn đạp và AI.
+Tắt CharacterController tạm thời khi teleport về spawn để tránh xung đột collider.
+Reset vận tốc và góc nhìn. Đặt lại con trỏ phát của các Echo.
+Tạo recorder mới, lấy frame đầu, Physics.SyncTransforms rồi cho chơi tiếp.
+Không có thao tác nhân đôi prefab môi trường khi reset.
+
+6. AI VÀ CÂU ĐỐ ÂM THANH
+Patrol: đi qua các waypoint. Investigate: đến vị trí nghe tiếng động.
+Chase: bám vị trí thấy gần nhất; Search: tìm kiếm rồi quay lại tuần tra.
+Phát hiện dùng khoảng cách, góc nhìn, ray kiểm tra tường/vật cản và thời gian nghi ngờ.
+Lớp Player/Creature tách khỏi lớp tường để ray không tự chạm cơ thể.
+Báo động lặp mỗi 2,8 giây và giữ ưu tiên nghe 3,5 giây, lớn hơn tiếng chân.
+Thị giác vẫn có thể chuyển từ Investigate sang Chase khi người chơi đứng lộ rõ.
+Khu cách ly có lối dịch vụ bên trái cho sinh vật đến báo động, và các vách chắn cho lối phải.
+Hai khu đầu an toàn để người mới học cơ chế; phạm vi truy đuổi giới hạn ở khu cách ly/nghiên cứu.
+Khi chuyển sang Chase, AI yêu cầu màn hù phát hiện; hồi chiêu không chặn màn hù khi bị bắt.
+Clip tạo không khí không phát tín hiệu EmitNoise nên không tự thu hút AI và phá lời giải báo động.
+Các clip gốc nằm trong Audio/Level01, được tạo bằng Tools/GenerateHorrorAudio.py.
+Riêng captureStinger dùng L01_CaptureMonsterScreech.wav: đúng bản phối mẫu 4 đã được người dùng duyệt,
+nguồn NaturesTemper (CC0), stereo PCM 44,1 kHz, 3,15 giây, nạp sẵn để không trễ lần phát đầu.
+Khoảng yên đầu 0,35 giây khớp cú lao sát camera ở 0,324 giây; âm đuôi phát tiếp qua Game Over.
+Mỗi lần bắt chỉ phát một cú hù; Retry dừng ngay tiếng cũ. Xem CAPTURE_AUDIO_CREDITS.txt.
+Âm nền stereo 32 giây, lớp truy đuổi 16 giây; Vorbis trong Unity, không nạp stream từ mạng.
+Nguồn âm 3D được tạm dừng khi không Playing; hạ lớp nền khi hù để tiếng va đập rõ hơn.
+Profile asset được chia sẻ qua scene; chỉ hủy clip tổng hợp runtime khi chuyển scene.
+
+7. ĐIỀU KIỆN CÂU ĐỐ
+Cửa 01: Powered && AccessGranted; đầu đọc chỉ cấp quyền khi nguồn hoạt động và người chơi có thẻ.
+Cửa 02: Powered && entryPlate.Occupied. Bàn đạp ở xa cửa nên người chơi cần Echo giữ hộ.
+Câu đố âm thanh: người/Echo bật báo động để tạo tuyến đi an toàn tương đối, vẫn cần tránh tầm nhìn.
+Lõi: Powered && HasKeycard && plateA.Occupied && plateB.Occupied, sau đó tương tác terminal.
+Cửa thoát mở sau đồng bộ; đồng hồ ngừng và quái vật chuyển Dormant.
+
+8. ĐỒ HỌA VÀ GIAO DIỆN
+URP, ACES, bloom, color adjustments, vignette, film grain, fog và practical lights.
+Giới hạn số đèn có bóng; phần lớn đèn chỉ chiếu sáng. Vật liệu dùng GPU instancing khi phù hợp.
+TemporalEcho.shader dùng fresnel/scanline và pha cộng để phân biệt ba bản sao màu cyan, tím, hổ phách.
+WorldSign.shader kiểm tra độ sâu để chữ không hiện xuyên tường.
+Canvas bố cục gốc 1920×1080, giữ toàn bộ vùng thao tác ở các tỉ lệ màn hình khác nhau.
+Font động dùng font hệ thống có tiếng Việt trên Windows, không nhúng font thương mại vào repo.
+Hướng dẫn có trang điều khiển, Echo, sinh vật và sơ đồ/gợi ý bốn vòng.
+
+9. XÁC MINH VÀ BUILD
+Chạy ECHO LAB > 02 Validate scene trước khi build.
+Chạy ECHO LAB > 03 Run full gameplay verification để lái CharacterController qua bốn vòng.
+Kiểm tra: ray tương tác thật, khóa cửa bằng collider, reset inventory, phát lại sự kiện,
+giữ bàn đạp, phối hợp ba Echo, lối đi NavMesh, hoàn thành game, Game Over, retry,
+giới hạn Echo, reset tự động khi hết giờ và bỏ bản ghi cuối.
+Kiểm tra thêm phát hiện qua thị giác AI thật, sinh vật hù hiển thị, đồng hồ đóng băng,
+khôi phục FOV, hồi chiêu hù và chuỗi bắt → hù → Game Over → thử lại.
+Xem Library/EchoLab/edit-validation.txt và play-validation.txt để biết kết quả lần chạy gần nhất.
+Chạy ECHO LAB > 04 Build Windows game để xuất player Windows x64.
+Kiểm thử tự động hỗ trợ xác minh chức năng; đánh giá trải nghiệm/độ khó cuối cùng vẫn cần người chơi thử.
+
+10. LƯU Ý KHI CHỈNH SỬA
+ID thiết bị cần duy nhất và ổn định để replay không kích hoạt sai đối tượng.
+Muốn thay đổi map lâu dài bằng code: sửa EchoLabBuilder rồi Generate và chạy lại kiểm thử.
+Muốn sửa scene trực tiếp: lưu scene, tránh Generate lại vì hai scene sinh tự động sẽ bị thay thế.
+Sau khi thay collider môi trường, bake NavMesh lại hoặc tái dựng từ builder.
+Giữ nguyên giấy phép/ghi công tài nguyên và .meta của các asset.
+Không thay các package MCP có sẵn nếu không có lý do liên quan đến gameplay.
+
+11. LEVEL 02 — DÒNG ĐIỆN CUỐI CÙNG
+LevelTwoPuzzle bổ sung chuỗi A → B → C với deadline 8 giây theo EchoGame.Elapsed.
+Relay mẫu có deadline 4 giây riêng. Thao tác sai thứ tự bị từ chối; relay đang chạy không thể gia hạn.
+Nếu một relay hết hạn, cả chuỗi về bước A. Khi đủ ba relay, Stable khóa nguồn đến hết vòng.
+Không cần thẻ từ hay bàn đạp ở màn này. Echo dùng lại cơ chế phát sự kiện theo ID; nhãn bản ghi ghi relay và thời điểm.
+Đồng hồ 90 giây tiếp tục khi thang máy mở; giữ R vẫn có thể reset. Mỗi scene tạo registry/recording riêng.
+Sau đồng bộ có 3,5 giây báo trước. Cửa mở bằng DoorRule.Breach; AI bắt đầu đuổi sau thêm 0,65 giây cho collider cửa kịp mở.
+Truy đuổi dùng NavMesh nối từ buồng giữ sinh vật qua phòng C đến thang máy. Bị bắt vẫn hợp lệ khi EscapeUnlocked ở Level 2.
+Màn hù dùng PlayerJumpscare và tiếng bắt đã duyệt; thời gian game dừng nhất quán khi hù.
+Tài nguyên riêng: Art/Generated/Level02, Audio/Level02, profile Level02_DongDienCuoiCung.
+Level02Builder dựng footprint hợp nhất trên lưới 2 mét để các phòng/hành lang nối nhau, rồi bake NavMesh bằng collider.
+Mỗi tuyến ngắn nhất giữa hai relay phải dài hơn 8 × 5,5 = 44 mét; kiểm thử đo bằng NavMeshPath thực.
+Level02Validation kiểm tra relay mẫu, hết hạn, sai thứ tự, cửa vật lý, AI bắt thật sau đồng bộ và lời giải ba vòng.
+Lời giải được xác minh bằng CharacterController ở 3 m/s, raycast thật, Echo A ở 25s, Echo B ở 27s, người chơi C ở 29s.
+Menu chọn màn và nút tiếp tục cuối Level 1 nạp Level 2. Không tự tải Level 3 chưa có.
+Lượt hoàn thiện Level 2 chỉ xác minh trong Unity Editor, không xuất Windows build.

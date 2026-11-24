@@ -1,0 +1,49 @@
+ECHO LAB Level 02 / Distribution station
+Room, tension, pursuit and breaker impact: original synthesized sound design, no commercial music.
+Creature and detection vocals derive from High Quality Monster Screech by NaturesTemper (CC0 1.0).
+Original: https://freesound.org/people/NaturesTemper/sounds/518297/
+Public preview: https://cdn.freesound.org/previews/518/518297_3862281-hq.mp3
+License: https://creativecommons.org/publicdomain/zero/1.0/
+Creature edit: 6.2s source offset, pitch ratio .82, attack and tail fades.
+Detection edit: .18s to 1.38s of the approved capture draft, short fade.
+The full approved capture cue is shared from Level01/L01_CaptureMonsterScreech.wav, without modification.
+Breathing, alarm and rewind cues reuse Level01. All generated files are stereo PCM16, 22050 Hz.
+
+[
+  {
+    "clip": "L02_RoomTone",
+    "seconds": 32.0,
+    "peak": 0.67,
+    "loop": true
+  },
+  {
+    "clip": "L02_Tension",
+    "seconds": 32.0,
+    "peak": 0.66,
+    "loop": true
+  },
+  {
+    "clip": "L02_Pursuit",
+    "seconds": 16.0,
+    "peak": 0.8,
+    "loop": true
+  },
+  {
+    "clip": "L02_BreakerImpact",
+    "seconds": 2.5,
+    "peak": 0.84,
+    "loop": false
+  },
+  {
+    "clip": "L02_CreatureGrowl",
+    "seconds": 3.8,
+    "peak": 0.75,
+    "loop": false
+  },
+  {
+    "clip": "L02_DetectionSting",
+    "seconds": 1.2,
+    "peak": 0.86,
+    "loop": false
+  }
+]

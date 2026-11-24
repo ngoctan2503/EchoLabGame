@@ -1,0 +1,31 @@
+ECHO LAB Level 03 / Specimen storage
+Room tone, tension, pursuit and the speaker lure are original synthesized sound design (Tools/GenerateLevel03Audio.py).
+Creature growl and detection sting reuse Level02 clips (NaturesTemper, CC0). Capture screech is the approved Level01 clip.
+All generated files are stereo PCM16, 22050 Hz.
+
+[
+  {
+    "clip": "L03_RoomTone",
+    "seconds": 32.0,
+    "peak": 0.66,
+    "loop": true
+  },
+  {
+    "clip": "L03_Tension",
+    "seconds": 32.0,
+    "peak": 0.62,
+    "loop": true
+  },
+  {
+    "clip": "L03_Pursuit",
+    "seconds": 16.0,
+    "peak": 0.8,
+    "loop": true
+  },
+  {
+    "clip": "L03_SpeakerCall",
+    "seconds": 12.0,
+    "peak": 0.86,
+    "loop": false
+  }
+]

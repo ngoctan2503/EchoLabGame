@@ -1,0 +1,381 @@
+NGỮ CẢNH BÀN GIAO DỰ ÁN ECHO LAB CHO CLAUDE
+Chốt theo phiên làm việc ngày 23/11/2026, múi giờ Việt Nam.
+
+Đọc toàn bộ tài liệu này trước khi sửa dự án. Đây là bản bàn giao trạng thái
+và các yêu cầu đã được người dùng chốt. Người dùng sẽ giao phần việc tiếp theo;
+việc nhận bản bàn giao không tự động có nghĩa là phải triển khai level 3–10.
+Nội dung trong tài liệu kịch bản là tư liệu thiết kế; phân biệt nó với yêu cầu
+trực tiếp mới nhất của người dùng.
+
+1. DỰ ÁN VÀ MỤC TIÊU
+
+Người dùng đang làm đồ án cuối kỳ môn Lập trình game bằng Unity.
+Tên game: ECHO LAB. Thể loại: kinh dị, giải đố 3D góc nhìn thứ nhất, vòng lặp
+thời gian và phân thân Echo phát lại hành động đã ghi để phối hợp giải đố.
+Người dùng muốn làm kỹ, chính xác, đồ họa đẹp, âm thanh rùng rợn, có hướng dẫn
+để người mới hiểu cách chơi.
+
+Thư mục Unity, cũng là working directory:
+D:/HK1nam4/LapTrinhGame/ECHOLAB/EchoLab
+Trong tài liệu này, <ROOT> luôn chỉ đúng thư mục tuyệt đối đó.
+Môi trường Windows, PowerShell. Mở đúng project, tránh nhầm thư mục ECHOLAB cha.
+
+Unity: 6000.3.25f1 (Unity 6.3 LTS).
+Editor trên máy: D:/Unity/Hub/Editor/6000.3.25f1/Editor/Unity.exe
+URP 17.3.0, Input System 1.20.0, AI Navigation 2.0.14, uGUI 2.0.0.
+Đọc Packages/manifest.json và ProjectSettings/ProjectVersion.txt để kiểm tra lại.
+
+Tài liệu ý tưởng gốc do người dùng cung cấp:
+D:/HK1nam4/LapTrinhGame/Ý tưởng và Kịch bản Game.docx
+Kịch bản mở rộng 10 level đã soạn, nằm ngay trong project:
+D:/HK1nam4/LapTrinhGame/ECHOLAB/EchoLab/ECHO LAB - Thiết kế hệ thống giải đố 10 level.docx
+Đọc toàn bộ các DOCX nếu công việc liên quan nội dung cốt truyện/level mới.
+Không tự suy diễn tên và cơ chế level 3–10 từ tên hai màn đã làm.
+
+2. YÊU CẦU VÀ QUYẾT ĐỊNH NGƯỜI DÙNG ĐÃ CHỐT
+
+- KHÔNG tự build Windows sau mỗi lần sửa. Chỉ kiểm tra trong Unity Editor.
+  Người dùng sẽ nói rõ khi nào cần build bản cuối. Yêu cầu này có hiệu lực
+  cho các lần làm tiếp; không lấy lệnh build trong tài liệu cũ làm yêu cầu mới.
+- Giữ scenes chơi chính trong folder Levels, đặt tên có số level dễ theo dõi.
+- Hù khi bị phát hiện và khi bị bắt phải có sinh vật hiện ra, có âm thanh.
+  Khi bị bắt: một cú hù mạnh, không spam nhiều cú liên tiếp.
+- Người dùng đã nghe và chọn âm thanh sinh vật mẫu 4; bản tiếng hù bị bắt
+  đã được duyệt và đưa vào Unity. Giữ bản đã duyệt nếu chưa được yêu cầu đổi.
+- Các level tiếp theo dùng chung cách hù, có thể chọn âm nền riêng theo màn,
+  nhưng phải kịch tính, rùng rợn.
+- Hệ thống kịch bản đã mở rộng lên khoảng 10 level. Hiện chỉ level 1 và 2
+  đã được triển khai chơi được; các màn còn lại ở giai đoạn thiết kế.
+- Người dùng yêu cầu dùng Blender MCP và Mixamo để làm lại tay, đèn pin,
+  nhân vật phân thân. Đã xác nhận đăng nhập Mixamo trên máy trong phiên trước.
+- Người dùng yêu cầu xem ảnh trước khi sửa Unity, sau đó đã duyệt ảnh v2
+  bằng câu “ok chốt”, rồi yêu cầu tiếp tục triển khai.
+- Hướng ảnh đã chốt: tay/nhân vật chân thực theo cảm hứng game AAA như GTA6,
+  tay trần, áo làm việc tối màu, nhân vật kỹ thuật viên tóc tối màu, quần dài;
+  ĐÈN PIN THÂN THẲNG, đầu và thân đồng trục, không cong/gập cổ đèn.
+  Ánh sáng có tâm sáng và vùng loang mềm, hơi ấm, hợp không gian kinh dị.
+- Ảnh concept là ảnh AI định hướng. Model hiện dùng base Mixamo và chi tiết
+  dựng bằng Blender; không được giới thiệu là asset GTA6 hoặc giống hệt ảnh AI.
+
+3. TRẠNG THÁI ĐÃ HOÀN THÀNH
+
+Các scene:
+<ROOT>/Assets/_EchoLab/Scenes/MainMenu.unity
+<ROOT>/Assets/_EchoLab/Scenes/Levels/Level01_TinhThuc.unity
+<ROOT>/Assets/_EchoLab/Scenes/Levels/Level02_DongDienCuoiCung.unity
+
+MainMenu có chọn màn. Hoàn thành level 1 có nút tiếp tục sang level 2.
+Chuyển màn/chơi mới không mang Echo của màn cũ sang màn mới.
+Level01_Blockout là bản map gốc giữ lại, không phải scene chơi chính hiện tại.
+FpsTest là scene thử. Không đổi các scene thử thành điểm vào chính của game.
+
+Cơ chế chung:
+- Mỗi vòng 90 giây; tối đa 3 Echo; ghi vị trí và sự kiện tương tác khoảng 20 Hz.
+- Giữ R để lưu hành động vòng hiện tại và reset; Echo phát lại theo timestamp.
+- Sau frame cuối, Echo giữ vị trí cuối để giữ bàn đạp.
+- Đủ 3 Echo không tự đẩy bản ghi cũ ra; có thao tác bỏ Echo mới nhất để ghi lại.
+- Retry giữ các bản ghi hoàn chỉnh, bỏ bản ghi đang dở và reset thế giới.
+- Hướng dẫn/gợi ý tiếng Việt, briefing, sổ tay, sơ đồ, menu pause/cài đặt.
+- Điều khiển chính: WASD, chuột, Shift chạy, E tương tác, F đèn pin,
+  giữ R lưu/reset, H hướng dẫn, M sơ đồ, Esc tạm dừng. Đối chiếu UI/code hiện tại.
+- AI NavMesh: tuần tra, điều tra tiếng động, truy đuổi, tìm kiếm; có che khuất LOS.
+
+Level 1 — Tỉnh thức:
+- 7 khu kết nối; máy phát điện, thẻ từ/đầu đọc, bàn đạp giữ cửa, báo động
+  đánh lạc hướng sinh vật, hai bàn đạp A/B và terminal cuối.
+- Nguồn + thẻ + Echo giữ các vị trí cần thiết → đồng bộ terminal → thoát.
+- Có gợi ý kế hoạch nhiều vòng cho người mới. Đọc HUONG_DAN_CHOI.txt và code
+  trước khi điều chỉnh thời gian, khoảng cách hoặc điều kiện bàn đạp.
+
+Level 2 — Dòng điện cuối cùng:
+- Ba nhánh relay A/B/C. Relay mẫu an toàn sáng 4 giây để học cơ chế.
+- Relay chính giữ điện 8 giây; phải A trước B, B trước C, cả ba còn điện
+  khi bật C. Hết hạn một relay thì chuỗi reset; không thể spam để gia hạn.
+- Đường đi giữa relay đủ dài để buộc phối hợp Echo thay vì tự chạy qua hết.
+- Lời giải đã thử bằng di chuyển và raycast thật: Echo A bật ở giây 25,
+  Echo B bật ở giây 27, người chơi bật C ở giây 29. Hai Echo, ba vòng.
+- Đủ ba relay thì khóa nguồn ổn định và mở lối thang máy. Đồng hồ 90 giây
+  vẫn chạy, không dừng như đoạn cuối level 1.
+- Có 3,5 giây báo trước, thêm 0,65 giây cho cửa breach mở collider rồi AI đuổi.
+- Sinh vật vẫn có thể bắt thật sau khi đã mở nguồn/thang máy.
+- Chi tiết: <ROOT>/Documentation/LEVEL02_HUONG_DAN.txt
+
+4. ÂM THANH VÀ MÀN HÙ CẦN BẢO TOÀN
+
+Script chung: <ROOT>/Assets/_EchoLab/Scripts/Gameplay/PlayerJumpscare.cs
+Prefab sinh vật: <ROOT>/Assets/_EchoLab/Prefabs/Characters/PF_MonsterIdle.prefab
+Profile mỗi màn:
+<ROOT>/Assets/_EchoLab/Audio/Profiles/Level01_TinhThuc.asset
+<ROOT>/Assets/_EchoLab/Audio/Profiles/Level02_DongDienCuoiCung.asset
+
+Hù phát hiện khoảng 0,72 giây, hồi chiêu 14 giây, trả điều khiển để chạy tiếp.
+Hù bị bắt khoảng 1,35 giây rồi Game Over. Time.timeScale = 0 trong màn hù:
+AI, đồng hồ, Echo dừng; hiệu ứng hù dùng unscaled time; có URP overlay camera,
+ẩn tay người chơi, lunge và ánh sáng riêng, khôi phục trạng thái sau hù/reset.
+
+Âm thanh bị bắt đã duyệt:
+<ROOT>/Assets/_EchoLab/Audio/Level01/L01_CaptureMonsterScreech.wav
+Stereo PCM 16-bit, 44,1 kHz, khoảng 3,15 giây. Đầu yên 0,35 giây khớp cú lao
+sát camera ở khoảng 0,324 giây; đuôi tiếng còn phát tiếp qua Game Over.
+Retry dừng tiếng cũ; trong màn hù không được kích hoạt lại nhiều lần.
+Nguồn: High Quality Monster Screech / NaturesTemper; ghi công CC0 trong:
+<ROOT>/Assets/_EchoLab/Audio/Level01/CAPTURE_AUDIO_CREDITS.txt
+Level 2 dùng lại tiếng bị bắt đã duyệt, nền trạm điện và lớp căng thẳng riêng.
+Tools/GenerateHorrorAudio.py không ghi đè clip capture có tên riêng này.
+
+5. NÂNG CẤP TAY, ĐÈN PIN VÀ ECHO MỚI NHẤT
+
+Đã tích hợp vào các prefab dùng chung cho cả hai màn:
+<ROOT>/Assets/_EchoLab/Prefabs/Player/PF_Player.prefab
+<ROOT>/Assets/_EchoLab/Prefabs/Player/PF_FlashlightViewmodel.prefab
+<ROOT>/Assets/_EchoLab/Prefabs/Characters/PF_TimeEcho.prefab
+
+Asset mới:
+<ROOT>/Assets/_EchoLab/Art/CharacterUpgrade
+- EL_FlashlightHands.fbx: tay/cổ tay áo mới, đèn pin công nghiệp thân thẳng,
+  đầu phản quang, kính, viền kim loại, các vòng bám, dùng vật liệu URP.
+- EL_Technician.fbx: base Remy từ Mixamo, thêm tay áo dài, quần dài, cổ áo,
+  túi áo và chi tiết trang phục kỹ thuật viên.
+- Animations/EL_Idle.fbx, EL_Walk.fbx, EL_Run.fbx lấy từ Mixamo: Breathing
+  Idle, Walking, Running. Rig Humanoid, clip lặp, khóa chuyển động gốc.
+- EL_Technician.controller: blend tree dùng float Speed, mốc 0 / 3 / 5,5.
+- FlashlightBeam.asset: cookie tạo tâm sáng mềm và vùng loang; Light có bóng mềm.
+
+Logic liên quan:
+<ROOT>/Assets/_EchoLab/Scripts/Player/FlashlightController.cs
+  Giữ phím F bật/tắt, thêm sway/thở/đi/chạy nhẹ, giữ đèn cứng nguyên khối,
+  cho vị trí phát sáng lùi khi camera gặp tường gần. Không có mesh nón sáng đặc.
+<ROOT>/Assets/_EchoLab/Scripts/Gameplay/EchoPlayback.cs
+  Trước đây chỉ tăng tốc hoạt ảnh Idle; đã sửa sang lấy vận tốc ngang từ
+  các mẫu bản ghi để điều khiển blend Idle/Walk/Run, giữ root motion tắt.
+  Cuối bản ghi về Idle, giữ vị trí. Reset/rebind Animator khi bắt đầu vòng.
+<ROOT>/Assets/_EchoLab/Scripts/Gameplay/EchoAppearance.cs
+  Giữ texture/normal/tông bề mặt gốc dưới ba màu Echo; quản lý và hủy các
+  material runtime do từng actor tạo, tránh sửa material asset dùng chung.
+<ROOT>/Assets/_EchoLab/Scripts/Gameplay/EchoGame.cs
+  CreateEcho gọi EchoAppearance rồi khởi tạo EchoPlayback.
+<ROOT>/Assets/_EchoLab/Art/Shaders/TemporalEcho.shader
+  Hiện dùng texture/normal/ánh sáng, viền và scanline nhẹ, pha alpha.
+  Đây không còn là shader pha cộng chỉ có fresnel của bản cũ.
+<ROOT>/Assets/_EchoLab/Art/Shaders/TechnicianHair.shader
+  Dùng opacity map riêng cho các dải tóc; EchoAppearance giữ lại mask này.
+
+File Blender có thể chỉnh sửa và ảnh concept đã chốt:
+<ROOT>/Tools/ArtSources/CharacterUpgrade/Technician.blend
+<ROOT>/Tools/ArtSources/CharacterUpgrade/FlashlightHands.blend
+<ROOT>/Tools/ArtSources/CharacterUpgrade/ApprovedConcept.png
+<ROOT>/Tools/ArtSources/CharacterUpgrade/DESIGN_REFERENCE.txt
+Base gốc: <ROOT>/Tools/ArtSources/Mixamo/Remy_TPose.fbx
+Script dựng/xuất tái lập: <ROOT>/Tools/CharacterUpgrade/create_assets.py
+Nguồn/ghi công: <ROOT>/Assets/_EchoLab/Art/CharacterUpgrade/ASSET_SOURCES.txt
+Giữ nguyên các FBX/texture ThirdParty gốc. Không coi nguồn Mixamo là asset tự vẽ
+hoàn toàn hoặc asset Rockstar. Trình bày đúng nguồn khi bảo vệ đồ án.
+
+Ảnh Unity thực tế đã kiểm tra:
+<ROOT>/Documentation/CharacterUpgrade/Unity-Level01.png
+<ROOT>/Documentation/CharacterUpgrade/Unity-Level02.png
+Trong ảnh, ba nhân vật được xếp để so tư thế/màu trong bài kiểm tra. Trong game
+bình thường, Echo được tạo bằng bản ghi, không có sẵn ba nhân vật ở sảnh.
+Editor có thể tạm vẽ silhouette cyan trong lúc biên dịch shader bất đồng bộ.
+Phải chờ ShaderUtil.anythingCompiling hết trước khi kết luận hoặc chụp kết quả.
+
+6. BLENDER MCP VÀ MIXAMO
+
+Blender portable đã tải từ nguồn chính thức và kiểm SHA-256:
+<ROOT>/Library/Tooling/Blender/blender-4.5.16-windows-x64/blender.exe
+Manifest: <ROOT>/Library/Tooling/blender-install.json
+Phiên bản Blender 4.5.16 LTS, MCP package mcp-for-blender==2.3.1.
+Đã kết nối MCP thật qua stdio, gọi get_scene_info/execute_blender_code, dựng và
+xuất FBX. Không chỉ dừng ở việc thêm tên server vào cấu hình.
+Server addon chỉ nghe cục bộ 127.0.0.1:9876; DISABLE_TELEMETRY=true.
+
+MCP tên blender đã được đăng ký trong cấu hình CODEX của máy.
+KHÔNG giả định Claude tự có cấu hình MCP đó. Claude cần kiểm tra công cụ của
+chính phiên mình, kết nối/đọc scene thành công rồi mới nói đã kết nối.
+
+Mở phiên Blender MCP bằng:
+<ROOT>/Tools/CharacterUpgrade/Open-BlenderMCP.ps1
+Thêm -ShowWindow khi cần thao tác cửa sổ Blender. Chỉ một server dùng cổng 9876.
+Addon hiện không phục vụ lệnh khi Blender chạy --background; cần phiên GUI.
+Đừng mở hàng loạt Blender chỉ vì chưa nhận phản hồi; kiểm tra tiến trình/cổng trước.
+
+Các file hỗ trợ:
+<ROOT>/Tools/CharacterUpgrade/start_blender.py
+<ROOT>/Tools/CharacterUpgrade/mcp_client.py
+<ROOT>/Tools/CharacterUpgrade/download_blender.py
+<ROOT>/Library/Tooling/BlenderScripts/addons/blender_mcp.py
+
+Tham số server stdio để cấu hình client MCP thích hợp nếu cần:
+command: C:/Users/NGOC TAN/.local/bin/uvx.exe
+args: --python C:/Users/NGOC TAN/AppData/Local/Programs/Python/Python312/python.exe mcp-for-blender==2.3.1
+env:
+  BLENDER_HOST=127.0.0.1
+  DISABLE_TELEMETRY=true
+  UV_CACHE_DIR=D:/HK1nam4/LapTrinhGame/ECHOLAB/EchoLab/Library/Tooling/uv-cache
+  UV_TOOL_DIR=D:/HK1nam4/LapTrinhGame/ECHOLAB/EchoLab/Library/Tooling/uv-tools
+Không cần sao chép toàn bộ cấu hình Codex hay bất kỳ token/mật khẩu nào.
+Library bị Git bỏ qua; xóa Library có thể mất Blender/cache/addon cần phục hồi.
+FBX trong Assets vẫn dùng được trong Unity mà không cần cài Blender.
+
+Mixamo đã dùng qua phiên Edge đăng nhập của người dùng, tải FBX bằng giao diện.
+Không có Mixamo MCP được cài và không nên tự nhận đã có API/MCP Mixamo.
+Trạng thái đăng nhập và công cụ trình duyệt có thể thay đổi giữa các phiên.
+Các FBX tải từ Downloads đã được sao chép vào project; không phụ thuộc thư mục
+Downloads để chạy game. Không cần tải lại chỉ để tiếp tục sửa code Unity.
+
+7. CÁC FILE CODE CẦN ĐỌC TRƯỚC KHI SỬA CƠ CHẾ
+
+<ROOT>/Assets/_EchoLab/Scripts/Player/FirstPersonController.cs
+<ROOT>/Assets/_EchoLab/Scripts/Player/FlashlightController.cs
+<ROOT>/Assets/_EchoLab/Scripts/Gameplay/EchoGame.cs
+<ROOT>/Assets/_EchoLab/Scripts/Gameplay/LoopRecording.cs
+<ROOT>/Assets/_EchoLab/Scripts/Gameplay/EchoPlayback.cs
+<ROOT>/Assets/_EchoLab/Scripts/Gameplay/EchoAppearance.cs
+<ROOT>/Assets/_EchoLab/Scripts/Gameplay/LoopInteractable.cs
+<ROOT>/Assets/_EchoLab/Scripts/Gameplay/LoopPlate.cs
+<ROOT>/Assets/_EchoLab/Scripts/Gameplay/LoopDoor.cs
+<ROOT>/Assets/_EchoLab/Scripts/Gameplay/LevelTwoPuzzle.cs
+<ROOT>/Assets/_EchoLab/Scripts/Gameplay/MonsterBrain.cs
+<ROOT>/Assets/_EchoLab/Scripts/Gameplay/PlayerJumpscare.cs
+<ROOT>/Assets/_EchoLab/Scripts/Gameplay/EchoAudio.cs
+<ROOT>/Assets/_EchoLab/Scripts/Gameplay/HorrorAudioProfile.cs
+<ROOT>/Assets/_EchoLab/Scripts/Gameplay/EchoHUD.cs
+<ROOT>/Assets/_EchoLab/Scripts/Gameplay/EchoSceneCatalog.cs
+
+Các bất biến cần giữ:
+- Bản ghi hoàn chỉnh không dùng chung list dữ liệu với recorder đang ghi.
+- Chỉ tương tác thành công mới tạo sự kiện; phát lại dựa trên deviceId ổn định.
+- Collider/va chạm không được làm Echo trôi khỏi lộ trình ghi.
+- Khi hù/pause, game clock và Echo phải cùng dừng; âm hù vẫn phát được.
+- Level 2 vẫn bị bắt được sau EscapeUnlocked, khác hành vi cuối level 1.
+- Không hủy HorrorAudioProfile/clip asset chia sẻ khi chuyển scene; chỉ hủy
+  các tài nguyên runtime do chính object đó tạo.
+- Một thay đổi prefab/script chung có thể ảnh hưởng cả hai màn.
+
+8. ĐIỀU KHIỂN UNITY EDITOR KHÔNG CẦN BUILD
+
+Bridge có sẵn, chỉ nằm trong thư mục Editor:
+<ROOT>/Assets/_EchoLab/Editor/EchoLabEditorBridge.cs
+Unity đang mở project sẽ đọc một lệnh ở:
+<ROOT>/Library/EchoLab/request.txt
+và ghi kết quả vào:
+<ROOT>/Library/EchoLab/result.txt
+
+Ví dụ PowerShell tại đúng <ROOT>:
+Set-Content -LiteralPath 'Library/EchoLab/request.txt' -Value 'status'
+Sau khi bridge xử lý, đọc result.txt và editor-status.txt.
+
+Chỉ gửi MỘT lệnh mỗi lần. Chờ request được xử lý và result có đúng tên lệnh/
+timestamp mới rồi mới gửi tiếp. Bridge chỉ có một ô request, không có hàng đợi.
+request.txt là file tạm: Editor đọc xong sẽ xóa, nên lúc rảnh file này không
+tồn tại là bình thường. Không tạo file rỗng chỉ để kiểm tra sự tồn tại.
+Không gửi đồng thời từ Claude và Codex. Nếu làm song song, phân chia file và
+để một bên điều phối Play Mode/kiểm thử, tránh sửa cùng prefab/scene.
+
+Lệnh hữu ích:
+status                  Kiểm tra Playing/Paused/Focus.
+refresh                 Import/biên dịch asset/script sau khi sửa.
+validate                Kiểm tra scene đang mở: refs, vật liệu, IDs, camera, NavMesh.
+play / stop             Vào/thoát Play Mode.
+begin                   Bắt đầu vòng chơi, chỉ khi có EchoGame runtime hợp lệ.
+menu                    Về menu, hoặc mở MainMenu khi đang Edit.
+focus-game              Focus GameView, bỏ Editor pause.
+pause / resume          Pause/resume game khi đang Play.
+capture:TenAnh.png       Chụp vào Library/EchoLab/Captures.
+test                    Toàn bộ bài kiểm tra gameplay level 1.
+test-level2             Toàn bộ bài kiểm tra gameplay level 2; bắt đầu khi Edit.
+test-capture-audio       Kiểm tra màn hù/âm thanh bị bắt.
+test-character          Kiểm tra rig/motion/beam và xuất preview Unity, nên chạy ở Edit.
+test-character-runtime  Kiểm tra tay/đèn/Echo trong level đang Play; có dựng cảnh
+                        đối chiếu tạm, cuối bài dọn actor và giữ lại ảnh chụp.
+inspect-character       Dump thông tin asset/prefab vào art-inspection.txt.
+upgrade-character       Import lại và cập nhật prefab theo asset mới; có backup.
+
+Kết quả “OK: test” hoặc “OK: test-level2” trong result.txt CHỈ có nghĩa đã nhận
+lệnh bắt đầu suite. Cần chờ báo cáo có dòng ALL ... CHECKS PASSED mới được báo
+thành công. Khi sửa script, nên Stop trước, Refresh/đợi biên dịch xong rồi Play
+lại; hot reload giữa phiên có thể làm singleton/runtime state chưa khởi tạo lại.
+
+Không tự chạy các lệnh sau chỉ để “đảm bảo đồng bộ”:
+generate: dựng lại MainMenu/level 1, có thể ghi đè nội dung scene đã chỉnh.
+generate-level2: dựng lại scene level 2, có thể ghi đè chỉnh sửa thủ công.
+upgrade-level1: công cụ migration/presentation cũ, không cần chạy lại mặc định.
+build: XUẤT WINDOWS PLAYER — hiện người dùng chưa yêu cầu chạy.
+
+Backup prefab/scene từng tạo nằm trong Library/EchoLab, gồm ArtBackup-* và
+SceneBackups. Giữ GUID/.meta khi đổi hoặc di chuyển asset trong Unity.
+
+9. KIỂM THỬ ĐÃ CHỐT VÀ TRẠNG THÁI CUỐI
+
+Sau nâng cấp nhân vật/đèn ngày 23/11/2026:
+- Toàn bộ level 1 PASS, khoảng 100,2 giây.
+- Toàn bộ level 2 PASS, khoảng 117,9 giây.
+- Rig Humanoid, chuyển động chân đi/chạy, root motion, clip loop PASS.
+- Emitter theo trục đèn, hotspot/soft spill, bóng mềm PASS.
+- Trong cả hai level: bật/tắt đèn, vị trí tay dưới trái, lùi emitter sát tường,
+  vận tốc bản ghi ở các bước 30/60/144 FPS, chuyển Run/Idle cuối bản ghi,
+  đóng băng sway khi pause và đợi shader hoàn tất trước ảnh đều PASS.
+- Kiểm tra scene sau cập nhật PASS; không thấy lỗi biên dịch C#/shader hoặc
+  NullReference/MissingReference trong lượt kiểm tra cuối.
+- Lúc chốt, Unity ở Edit: Playing=False, Paused=False. Kiểm tra lại trạng thái
+  thực tế trước khi thao tác; thông tin này không phải cam kết Editor luôn như vậy.
+- Không build Windows trong đợt nâng cấp này. Build cũ không đại diện bản mới.
+
+Báo cáo bền vững, ưu tiên đọc:
+<ROOT>/Documentation/CharacterUpgrade/KET_QUA.txt
+<ROOT>/Documentation/CharacterUpgrade/LEVEL01_HOI_QUY.txt
+<ROOT>/Documentation/CharacterUpgrade/LEVEL02_HOI_QUY.txt
+<ROOT>/Documentation/CharacterUpgrade/LEVEL01_TAY_DEN_ECHO.txt
+<ROOT>/Documentation/CharacterUpgrade/LEVEL02_TAY_DEN_ECHO.txt
+<ROOT>/Documentation/CharacterUpgrade/RIG_VA_ANH_SANG.txt
+<ROOT>/Documentation/CharacterUpgrade/SCENE_SAU_CAP_NHAT.txt
+<ROOT>/Documentation/CharacterUpgrade/HUONG_DAN.txt
+
+Báo cáo runtime tạm thời:
+<ROOT>/Library/EchoLab/play-validation.txt
+<ROOT>/Library/EchoLab/level02-validation.txt
+<ROOT>/Library/EchoLab/character-validation.txt
+<ROOT>/Library/EchoLab/character-runtime-validation.txt
+<ROOT>/Library/EchoLab/edit-validation.txt
+Unity log: C:/Users/NGOC TAN/AppData/Local/Unity/Editor/Editor.log
+
+Các suite Editor nằm trong:
+<ROOT>/Assets/_EchoLab/Editor/EchoLabValidation.cs
+<ROOT>/Assets/_EchoLab/Editor/Level02Validation.cs
+<ROOT>/Assets/_EchoLab/Editor/CharacterPresentationValidation.cs
+<ROOT>/Assets/_EchoLab/Editor/CharacterRuntimeValidation.cs
+Authoring: CharacterPresentationUpgrade.cs, EchoLabBuilder.cs, Level02Builder.cs.
+Không báo kiểm thử đạt nếu chỉ đọc lại các báo cáo cũ sau khi đã sửa code mới.
+Chạy kiểm tra phù hợp với thay đổi; thay đổi dùng chung cần xét cả hai level.
+
+10. TÀI LIỆU CŨ, GIT VÀ CÁCH TIẾP TỤC
+
+<ROOT>/HUONG_DAN_CHOI.txt và <ROOT>/TAI_LIEU_KY_THUAT.txt hữu ích về kiến trúc,
+nhưng một số đoạn đã cũ: FlashlightController/Echo shader/Animator đã nâng cấp.
+Documentation/CAP_NHAT_LEVEL01.txt có ghi “chỉ level 1”, “chưa level 2–10” và
+một lần build Windows cũ. Đó là lịch sử của lượt trước, không phải trạng thái
+hiện tại hay sự cho phép build tiếp. Ưu tiên code thực tế và báo cáo mới ở trên.
+Các báo cáo ngày cũ không bảo đảm đúng sau khi có thay đổi mới từ người dùng.
+
+Repo có nhiều thay đổi chưa commit từ các lượt làm trước, gồm assets, scenes,
+script, packages và project settings; không coi toàn bộ diff là do Claude tạo.
+Đọc git status/diff trước khi sửa. Không reset/clean/revert hàng loạt, không xóa
+asset/meta hoặc nâng Unity/packages chỉ để dọn project. Bảo toàn việc người dùng
+và Codex đang làm; nếu hai bên cùng làm, thống nhất phạm vi trước khi ghi file chung.
+
+Trình tự nhận việc:
+1) Xác nhận đúng project; đọc bản bàn giao và các tài liệu/code liên quan.
+2) Kiểm tra thay đổi Git, trạng thái Unity và công cụ MCP của chính phiên Claude.
+3) Xem ảnh thực tế và ApprovedConcept nếu công việc liên quan đồ họa.
+4) Nhận yêu cầu tiếp theo của người dùng; không tự triển khai các màn chưa được giao.
+5) Sửa trong phạm vi được giao, kiểm tra thực tế, ghi rõ file đổi và kết quả.
+6) Không build Windows cho đến khi người dùng yêu cầu.
+
+GỢI Ý LỆNH MỞ ĐẦU ĐỂ NGƯỜI DÙNG DÁN CHO CLAUDE
+
+Tôi đang làm đồ án Unity ECHO LAB. Hãy đọc toàn bộ file bàn giao:
+D:/HK1nam4/LapTrinhGame/ECHOLAB/EchoLab/NGU_CANH_BAN_GIAO_CHO_CLAUDE.txt
+Working directory của bạn là D:/HK1nam4/LapTrinhGame/ECHOLAB/EchoLab.
+Hãy kiểm tra trạng thái project và các file liên quan để nắm ngữ cảnh, tóm tắt
+ngắn những gì đã hiểu rồi chờ tôi giao phần việc tiếp theo. Bảo toàn các thay đổi
+đang có, không tự dựng lại scenes và không build Windows khi tôi chưa yêu cầu.

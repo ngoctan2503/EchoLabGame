@@ -1,0 +1,22 @@
+ECHO LAB - Approved capture scare audio
+
+Unity asset: L01_CaptureMonsterScreech.wav
+Listening draft: Documentation/AudioPreviews/EchoLab_Caught_OneStrongScare_Preview.wav
+The Unity WAV is an exact copy of the user-approved listening draft.
+
+Source: High Quality Monster Screech
+Author: NaturesTemper
+Original: https://freesound.org/people/NaturesTemper/sounds/518297/
+Public preview used: https://cdn.freesound.org/previews/518/518297_3862281-hq.mp3
+License: CC0 1.0, as displayed on the original author's Freesound page.
+License URL: https://creativecommons.org/publicdomain/zero/1.0/
+
+Edit: excerpt beginning at 10.608 s, lower-pitched vocal layer, one original
+synthesized low impact, short echoes, fade, peak normalization to -1.5 dBFS.
+Format: stereo PCM 16-bit, 44100 Hz, approximately 3.15 seconds.
+The 0.35-second quiet lead-in aligns the impact with the close-up end of the
+existing 0.324-second creature lunge. The vocal tail can finish over Game Over.
+Retry cancels the sound; capture requests during the scare cannot retrigger it.
+
+Tools/GenerateHorrorAudio.py regenerates the original synthetic pack only.
+It does not overwrite this separately named, approved capture asset.

@@ -1,0 +1,3 @@
+PASS: Level 02 created independently; Level 01 and MainMenu scene assets preserved.
+Assets/_EchoLab/Scenes/Levels/Level02_DongDienCuoiCung.unity
+Three long branches, ordered eight-second relays, training relay, latched lift, breach chase, shared capture audio.

@@ -1,0 +1,13 @@
+PASS: Capture uses the approved monster screech asset
+PASS: Approved stereo capture audio is preloaded with its complete duration
+PASS: Capture begins the fatal creature reveal
+PASS: Capture voice plays in 2D and remains audible during the paused world
+PASS: Listener volume=0.70; listener paused=False
+PASS: Monster screech produces a non-silent engine audio signal during the scare (peak=0.3638)
+PASS: Capture sound does not advance the loop clock
+PASS: Repeated capture requests do not retrigger or stack the hit
+PASS: Vocal tail continues naturally after the Game Over transition
+PASS: Capture sound ends naturally after one play
+PASS: A later capture starts a fresh sound
+PASS: Retry cancels the previous scare and sound cleanly
+PASS: ALL PLAY CHECKS PASSED (3.9s)

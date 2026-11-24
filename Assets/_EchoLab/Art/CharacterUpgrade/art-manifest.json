@@ -1,0 +1,28 @@
+{
+  "characterHeight": 1.8,
+  "handVertices": 2671,
+  "viewMeshes": 8,
+  "lensBlender": [
+    0.169,
+    -0.526,
+    -0.172
+  ],
+  "materials": [
+    "Bodymat",
+    "Bottommat",
+    "EL_AnodizedBlack",
+    "EL_BrushedSteel",
+    "EL_GripRubber",
+    "EL_LED",
+    "EL_Lens",
+    "EL_Reflector",
+    "EL_WorkTrousers",
+    "EL_Workwear",
+    "Eyelashmat",
+    "Hairmat",
+    "Shoesmat",
+    "Topmat"
+  ],
+  "source": "Mixamo Remy + ECHO LAB authored clothing and flashlight",
+  "axis": "Blender Z up / -Y forward; FBX -Z forward / Y up"
+}

@@ -1,0 +1,15 @@
+PASS: Valid Humanoid avatar
+PASS: Recording owns root position; animation root motion disabled
+PASS: No root drift at speed 0
+PASS: Walking changes leg pose
+PASS: No root drift at speed 3
+PASS: Running changes leg pose
+PASS: No root drift at speed 5.5
+PASS: Idle uses looped Humanoid in-place motion
+PASS: Walk uses looped Humanoid in-place motion
+PASS: Run uses looped Humanoid in-place motion
+PASS: Light emitter aligns with straight flashlight lens
+PASS: Beam stays on the straight housing axis
+PASS: Reflector cookie has a central hotspot and a soft spill
+PASS: Flashlight casts soft shadows
+ALL CHARACTER PRESENTATION CHECKS PASSED

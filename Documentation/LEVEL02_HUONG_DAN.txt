@@ -1,0 +1,71 @@
+ECHO LAB — LEVEL 02: DÒNG ĐIỆN CUỐI CÙNG
+
+CÁCH MỞ
+Trong Unity mở Assets/_EchoLab/Scenes/MainMenu.unity rồi Play → Chọn màn → 02 / Dòng điện cuối cùng.
+Hoặc mở trực tiếp Assets/_EchoLab/Scenes/Levels/Level02_DongDienCuoiCung.unity rồi Play.
+Sau khi hoàn thành Level 1, nút Tiếp tục / Level 02 cũng đưa đến trạm điện.
+Đọc giới thiệu rồi chọn Tôi đã hiểu. Mỗi màn có bộ Echo riêng.
+
+MỤC TIÊU
+Khôi phục trạm điện bằng thứ tự A → B → C, rồi chạy đến thang máy đi kho mẫu vật.
+Vòng lặp 90 giây, tối đa ba Echo. Lời giải gợi ý chỉ cần hai Echo và ba vòng.
+E dùng relay; giữ R lưu Echo và reset; H mở sổ tay; M mở sơ đồ; ESC tạm dừng; Shift chạy.
+
+HỌC RELAY TRONG KHU AN TOÀN
+Relay mẫu bên phải lối vào chỉ sáng 4 giây rồi tự tắt, không ảnh hưởng ba nhánh chính.
+Relay A/B/C giữ điện 8 giây. Đỏ là tắt; vàng là đang chạy; xanh là đã khóa nguồn ổn định.
+HUD bên phải hiện A/B/C còn bao nhiêu giây và thời gian ĐÃ QUA của vòng.
+Khoảng cách ngắn nhất giữa các relay đều dài hơn 8 giây ngay cả khi chạy nhanh.
+Sinh vật được giữ sau cửa chống cháy trong lúc bạn học và ghi các hành động.
+
+QUY TẮC ĐỒNG BỘ
+Phải bật A trước B, B trước C, và cả ba phải cùng còn điện tại thời điểm bật C.
+Nếu một relay hết giờ trước khi đủ ba, cả chuỗi trở về đỏ. Cần bắt đầu lại từ A.
+Không thể bấm một relay đang chạy để gia hạn. Thao tác sai thứ tự không được ghi vào Echo.
+Khi thành công, ba relay chuyển xanh và giữ nguồn đến hết vòng, dù mốc 8 giây đã qua.
+Đồng hồ 90 giây vẫn chạy sau đồng bộ. Giữ R vẫn cho phép thử lại từ đầu vòng nếu cần.
+
+LỜI GIẢI THAM KHẢO
+Vòng 1:
+- Từ sảnh đi tới giao lộ rồi rẽ trái theo nhánh A, tới relay cuối phòng biến áp.
+- Chờ ĐÃ QUA đạt khoảng 25 giây, nhìn bảng relay và nhấn E.
+- Khi A sáng vàng, giữ R để lưu Echo 01. Không cần đứng giữ nút.
+
+Vòng 2:
+- Đi nhánh phải tới relay B từ sớm.
+- Echo 01 sẽ bật A ở giây 25. Chờ HUD cho biết A còn điện.
+- Bật B khoảng giây 27, rồi giữ R để lưu Echo 02.
+
+Vòng 3:
+- Đi thẳng theo nhánh C đến phòng đồng bộ cuối.
+- Đợi Echo A ở giây 25 và Echo B ở giây 27. Cả A/B phải đang vàng.
+- Bật C khoảng giây 29. Cả ba xanh, cửa sơ tán phía trước mở.
+- Giữ Shift chạy theo hai dải đèn xanh, qua cửa rồi vào thang máy cuối hành lang.
+
+25–27–29 chỉ là ví dụ dễ nhớ. Kế hoạch khác vẫn đúng nếu tuân thủ thứ tự và cửa sổ 8 giây.
+
+ĐOẠN RÚT LUI VÀ SINH VẬT
+Sau khi nguồn ổn định, cửa chống cháy rung và có khoảng báo trước 3,5 giây.
+Lối thang máy đã sẵn sàng trước khi sinh vật ra ngoài. Chạy ngay, đừng chờ cửa vỡ.
+Sinh vật tiếp tục truy đuổi cả sau khi nguồn đã khóa. Mở cửa không đồng nghĩa đã an toàn.
+Hù phát hiện ngắn vẫn trả điều khiển để chạy tiếp; AI, đồng hồ và Echo đều dừng trong lúc hù.
+Nếu bị bắt, có một cú hù mạnh với tiếng gào đã duyệt, rồi Game Over.
+Thử lại giữ các Echo hoàn chỉnh, bỏ bản ghi đang dở và trả cửa/relay/sinh vật về trạng thái đầu.
+
+KHI KẾ HOẠCH SAI
+B từ chối: A chưa được bật hoặc đã hết 8 giây. Kiểm tra mốc hành động của Echo A.
+C từ chối: B chưa được bật hoặc chuỗi đã mất đồng bộ. Đợi cả A và B cùng vàng.
+Echo bấm quá sớm/quá muộn: ESC → Bỏ Echo cuối & ghi lại; các bản ghi cũ hơn được giữ.
+Đủ ba Echo: reset không tự xóa bản cũ. Bỏ bản ghi mới nhất nếu cần chỉnh kế hoạch.
+Muốn quan sát kỹ: mở H hoặc M để dừng đồng hồ và đọc hướng dẫn bốn trang.
+
+ÂM THANH VÀ TÀI NGUYÊN
+Âm nền riêng cho trạm điện: tiếng ù điện, dây dẫn bất ổn, nhịp căng thẳng và truy đuổi.
+Tiếng sinh vật và hù phát hiện được phối từ High Quality Monster Screech / NaturesTemper (CC0).
+Tiếng hù bị bắt dùng nguyên bản phối đã duyệt từ Level 1. Ghi công trong Audio/Level02/SOUND_CREDITS.txt.
+Tools/GenerateLevel02Audio.py chỉ tạo file âm thanh trong Audio/Level02, không ghi đè Level 1.
+
+CÔNG CỤ XÁC MINH
+ECHO LAB > 08 Verify full Level 02: kiểm tra đường đi, relay, Echo thật, chase, retry và menu chọn màn.
+Kết quả: Library/EchoLab/level02-validation.txt. Bản báo cáo được lưu trong Documentation sau kiểm tra.
+Không build Windows ở lượt hoàn thiện này; chỉ build khi người dùng yêu cầu.

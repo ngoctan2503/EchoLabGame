@@ -1,0 +1,12 @@
+Thiết kế đã được người dùng chốt trước khi thay đổi Unity:
+- Tay trần có đủ năm ngón và tư thế nắm đèn, cổ tay áo làm việc tối màu.
+- Đèn pin công nghiệp màu đen, thân và đầu đèn đồng trục thẳng, viền kim loại,
+  bộ phản quang và kính; ánh sáng trung tính hơi ấm, tâm sáng và viền loang mềm.
+- Echo là kỹ thuật viên nam, tóc tối màu, trang phục làm việc dài, ba tư thế
+  đứng/đi/chạy và hiệu ứng phân thân nhẹ, giữ được hình dạng con người.
+- Tham khảo độ chân thực của game AAA hiện đại, không dùng asset GTA.
+
+ApprovedConcept.png là bản concept AI người dùng đã duyệt trong cuộc trò chuyện.
+Ảnh thực tế của model đã tích hợp được lưu riêng trong Documentation/CharacterUpgrade.
+Nguồn base nhân vật/texture/chuyển động: Mixamo Remy, Breathing Idle, Walking,
+Running. Chi tiết dựng mới và file Blender có cùng thư mục nguồn.

@@ -1,0 +1,36 @@
+LEVEL 06 - HÀNH LANG ÁNH SÁNG
+Scene: Assets/_EchoLab/Scenes/Levels/Level06_HanhLangAnhSang.unity
+Mở từ MainMenu -> CHỌN MÀN -> 06, hoặc từ màn thắng Level 05 -> "TIẾP TỤC / LEVEL 06".
+
+MỤC TIÊU
+Dẫn tia laser qua ba gương đến bộ thu để mở cửa khu làm mát, mà không để tia dừng trên các cảm biến báo động.
+
+BỐ CỤC
+- Phòng thử tia (đầu màn): máy phát công suất thấp (tia hổ phách), một gương xoay (E) và một đích trên tường bắc. Có nhật ký quang học (E) ở tường đông.
+- Phòng quang học (hành lang ánh sáng): máy phát ở tường tây, gương 1 và gương 2 (khung lam và hổ phách), gương cuối ở phía đông bắc, bộ thu trên tường bắc, bốn cảm biến báo động đỏ/hổ phách ở tường bắc, đông và nam.
+- Hai trạm điều khiển ở hai phòng xa nhau (tây: trạm 1 ↔ gương 1, đông: trạm 2 ↔ gương 2). Hai trạm cách nhau hơn 45 m đường đi nên một người không giữ được cả hai.
+- Ô kính nhốt sinh vật ở góc tây bắc; hai ô kính bên hông có dấu tay và hình người hiện ra khi tia tới gương cuối.
+- Cửa khu làm mát ở phía bắc.
+
+QUY TẮC
+- Tia đi từ máy phát → gương 1 → gương 2 → gương cuối → bộ thu. Gương đặt 45° bẻ tia vuông góc.
+- Gương 1 và 2 chỉ ở góc đúng khi có người hoặc Echo đứng trên bệ trạm của chúng; nhả bệ thì gương trượt về góc lệch.
+- Bạn xoay gương cuối bằng E, mỗi nấc 22,5° (bảy nấc). Echo không điều khiển được gương cuối. Mỗi lần xoay không được ghi vào Echo.
+- Tia dừng trên cảm biến hơn 0,6 giây là báo động: gương cuối bị khóa 6 giây, bộ thu về 0%, sinh vật bị đánh thức bằng màn hù dùng chung (một lần mỗi vòng). Sau khi mở khóa có 2 giây gia hạn để xoay tia ra khỏi cảm biến.
+- Bộ thu nhận tia 3 giây liên tục là đủ năng lượng: cửa mở và được giữ mở đến hết vòng.
+- Sinh vật ở trong ô kính, không đi ra và không bắt người chơi.
+
+LỜI GIẢI ĐÃ KIỂM THỬ (hai Echo, ba vòng)
+1. Vòng 1: đi hành lang tây đến bệ trạm 1, đứng yên, giữ R để lưu Echo 1.
+2. Vòng 2: Echo 1 giữ trạm 1. Đi hành lang đông đến bệ trạm 2, đứng yên, giữ R để lưu Echo 2.
+3. Vòng 3: đến gương cuối, chờ tia đến (khoảng giây 15–20), nhấn E năm lần (90° → 112,5° → 135° → 157,5° → 22,5° → 45°) cách nhau khoảng 0,3 giây, giữ 3 giây, rồi đi qua cửa phía bắc.
+Gương cuối ở 45° là góc đúng. Các góc sai có cảm biến: 22,5° (đông bắc), 67,5° (bắc), 135° (nam), 157,5° (đông). Góc 90° và 112,5° vô hại.
+
+KIỂM THỬ
+Lệnh Editor bridge: generate-level6 (dựng lại scene, ghi đè chỉnh tay) và test-level6.
+Báo cáo: Library/EchoLab/level06-validation.txt. Lần cuối: ALL LEVEL 06 CHECKS PASSED (94,8s), đạt ba lần liên tiếp sau khi sửa. Một lần chạy trước đó thất bại ở phần báo động (cùng cấu hình) chưa xác định được nguyên nhân; hai lần sau đều đạt.
+Chỉ chạy kiểm thử Level 06 theo yêu cầu; Level 01–05 chưa được chạy lại sau các thay đổi dùng chung của Level 06 (HUD, EchoGame, LoopInteractable, danh sách màn).
+Không build Windows.
+
+ÂM THANH
+Tools/GenerateLevel06Audio.py -> Assets/_EchoLab/Audio/Level06 (nền, căng thẳng, rượt đuổi, tiếng tia, còi cảm biến). Tiếng đập kính dùng lại Level 04; tiếng quái vật và tiếng bị bắt dùng lại bản đã duyệt.

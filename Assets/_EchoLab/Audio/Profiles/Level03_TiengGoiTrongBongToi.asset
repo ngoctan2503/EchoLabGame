@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf357fb6c1ed0bc40ba9b64efe935f5f, type: 3}
+  m_Name: Level03_TiengGoiTrongBongToi
+  m_EditorClassIdentifier: Assembly-CSharp::EchoLab.Gameplay.HorrorAudioProfile
+  levelTitle: "Level 03 \u2022 Ti\u1EBFng g\u1ECDi trong b\xF3ng t\u1ED1i"
+  roomTone: {fileID: 8300000, guid: 8ea2c3ac537eacd4fbb0d22506aa81e6, type: 3}
+  tensionBed: {fileID: 8300000, guid: 49a5e216f4cd8964b81059f8e5936c86, type: 3}
+  pursuitBed: {fileID: 8300000, guid: 85291deaf2fcff74196cd8d4d4aa97b6, type: 3}
+  distantImpact: {fileID: 8300000, guid: 80e2bf5f4dfeed14f88ada78fa334738, type: 3}
+  breathing: {fileID: 8300000, guid: 9731fe59d1d40574281fd09129a7708d, type: 3}
+  creatureCall: {fileID: 8300000, guid: 7d7e2d3576d83a14e87a8c60653f5fcf, type: 3}
+  detectionStinger: {fileID: 8300000, guid: 203caf425f540494b9c5384995428e9b, type: 3}
+  captureStinger: {fileID: 8300000, guid: 7fe081db9ce7ef54f8b1fc58e613e849, type: 3}
+  rewindSweep: {fileID: 8300000, guid: d541e6f2669010740a0baf210bdc6651, type: 3}
+  alarmPulse: {fileID: 8300000, guid: 0ace33011d7fb5c4c9883c50961e1f8e, type: 3}
+  speakerCall: {fileID: 8300000, guid: 99f0cbff1ec54354fa737b246ee1d8f8, type: 3}
+  roomVolume: 0.34
+  tensionVolume: 0.36
+  pursuitVolume: 0.5
+  scareVolume: 0.86
+  detectionScareDuration: 0.72
+  captureScareDuration: 1.35
+  detectionCooldown: 14

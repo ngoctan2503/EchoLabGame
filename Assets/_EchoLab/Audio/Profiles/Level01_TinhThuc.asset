@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf357fb6c1ed0bc40ba9b64efe935f5f, type: 3}
+  m_Name: Level01_TinhThuc
+  m_EditorClassIdentifier: Assembly-CSharp::EchoLab.Gameplay.HorrorAudioProfile
+  levelTitle: "Level 01 \u2022 T\u1EC9nh th\u1EE9c"
+  roomTone: {fileID: 8300000, guid: 1d6ca07e42403c64091a5b3fedc3252c, type: 3}
+  tensionBed: {fileID: 8300000, guid: beda641e3e7717f48b89ef4d072fbd2c, type: 3}
+  pursuitBed: {fileID: 8300000, guid: 0f4624f3d4a54274692b2393de38f245, type: 3}
+  distantImpact: {fileID: 8300000, guid: d08f88351160f6b40b033eaa451aaa4c, type: 3}
+  breathing: {fileID: 8300000, guid: 9731fe59d1d40574281fd09129a7708d, type: 3}
+  creatureCall: {fileID: 8300000, guid: e90f4b40a2ad8b54682dab8cc5c02dc8, type: 3}
+  detectionStinger: {fileID: 8300000, guid: d1316416444261c41a58569a695ad93b, type: 3}
+  captureStinger: {fileID: 8300000, guid: 7fe081db9ce7ef54f8b1fc58e613e849, type: 3}
+  rewindSweep: {fileID: 8300000, guid: d541e6f2669010740a0baf210bdc6651, type: 3}
+  alarmPulse: {fileID: 8300000, guid: 0ace33011d7fb5c4c9883c50961e1f8e, type: 3}
+  roomVolume: 0.36
+  tensionVolume: 0.33
+  pursuitVolume: 0.48
+  scareVolume: 0.82
+  detectionScareDuration: 0.72
+  captureScareDuration: 1.35
+  detectionCooldown: 14

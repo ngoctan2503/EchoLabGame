@@ -1,0 +1,19 @@
+PASS: scene moved with GUID preserved
+Assets/_EchoLab/Scenes/Levels/Level01_TinhThuc.unity
+Original blockout preserved: Assets/_EchoLab/Scenes/Levels/Level01_Blockout.unity
+Horror profile: Assets/_EchoLab/Audio/Profiles/Level01_TinhThuc.asset
+Shared creature jumpscare assigned to MainMenu and Level01.
+
+CẬP NHẬT LEVEL 1 — 23/11/2026
+- Scene chơi chính: Levels/Level01_TinhThuc.unity. MainMenu và Build Settings đã cập nhật.
+- Bản Level01 cũ được giữ thành Levels/Level01_Blockout.unity, GUID gốc không đổi.
+- 10 clip stereo tổng hợp gốc; kiểm tra mẫu hợp lệ, không có đỉnh tín hiệu bị clipping.
+- Ba lớp liên tục: nền trầm, căng thẳng, truy đuổi. Thêm tiếng động xa, hơi thở, gầm và stinger.
+- Hù phát hiện: 0,72 giây, hồi chiêu 14 giây, sau đó tiếp tục chạy trốn.
+- Hù bị bắt: 1,35 giây trước Game Over. Retry giữ các Echo hoàn chỉnh.
+- Thế giới, AI, đồng hồ và Echo cùng dừng trong lúc hù; camera và điều khiển được phục hồi.
+- Camera overlay tách hình sinh vật khỏi vật cản; ánh sáng đỏ/xanh, tối viền, rung và lunge.
+- Dùng chung PlayerJumpscare, thay HorrorAudioProfile cho từng level sau.
+- Chỉ Level 1 đã được cập nhật; chưa triển khai Level 2–10.
+- Toàn bộ kiểm tra Play Mode cuối đều PASS; xem KET_QUA_KIEM_THU.txt.
+- Windows x64 build Succeeded; xem Builds/Windows/BUILD-INFO.txt.

@@ -1,0 +1,37 @@
+ECHO LAB Level 04 / Isolation chamber
+All Level 04 clips are original synthesized sound design (Tools/GenerateLevel04Audio.py).
+Creature growl and detection sting reuse Level02 clips (NaturesTemper, CC0). Capture screech is the approved Level01 clip.
+All generated files are stereo PCM16, 22050 Hz.
+
+[
+  {
+    "clip": "L04_RoomTone",
+    "seconds": 32.0,
+    "peak": 0.64,
+    "loop": true
+  },
+  {
+    "clip": "L04_Tension",
+    "seconds": 32.0,
+    "peak": 0.6,
+    "loop": true
+  },
+  {
+    "clip": "L04_Pursuit",
+    "seconds": 16.0,
+    "peak": 0.78,
+    "loop": true
+  },
+  {
+    "clip": "L04_SteamHiss",
+    "seconds": 6.0,
+    "peak": 0.55,
+    "loop": true
+  },
+  {
+    "clip": "L04_GlassSlam",
+    "seconds": 2.4,
+    "peak": 0.88,
+    "loop": false
+  }
+]
