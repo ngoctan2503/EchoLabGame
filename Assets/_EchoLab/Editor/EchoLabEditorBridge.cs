@@ -40,8 +40,13 @@ namespace EchoLab.Editor
                     case "generate-level7": Level07Builder.Generate(); break;
                     case "test-level7": Level07Validation.Run(); break;
                     case "test-signs": SignOrientationValidation.Run(); break;
+                    case "test-settings": SettingsValidation.Run(); break;
                     case "generate-level8": Level08Builder.Generate(); break;
                     case "test-level8": Level08Validation.Run(); break;
+                    case "generate-level9": Level09Builder.Generate(); break;
+                    case "test-level9": Level09Validation.Run(); break;
+                    case "generate-level10": Level10Builder.Generate(); break;
+                    case "test-level10": Level10Validation.Run(); break;
                     case "fix-level-labels": LevelLabelFix.Apply(); break;
                     case "test-level6": Level06Validation.Run(); break;
                     case "test-level5": Level05Validation.Run(); break;
@@ -112,7 +117,7 @@ namespace EchoLab.Editor
             if (EditorApplication.isPlaying) throw new InvalidOperationException("Stop Play before building.");
             Directory.CreateDirectory("Builds/Windows");
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
-                scenes = new[] { EchoLabBuilder.Menu, EchoLabBuilder.Level01, EchoSceneCatalog.Level02Path, EchoSceneCatalog.Level03Path, EchoSceneCatalog.Level04Path, EchoSceneCatalog.Level05Path, EchoSceneCatalog.Level06Path, EchoSceneCatalog.Level07Path, EchoSceneCatalog.Level08Path },
+                scenes = new[] { EchoLabBuilder.Menu, EchoLabBuilder.Level01, EchoSceneCatalog.Level02Path, EchoSceneCatalog.Level03Path, EchoSceneCatalog.Level04Path, EchoSceneCatalog.Level05Path, EchoSceneCatalog.Level06Path, EchoSceneCatalog.Level07Path, EchoSceneCatalog.Level08Path, EchoSceneCatalog.Level09Path, EchoSceneCatalog.Level10Path },
                 locationPathName = "Builds/Windows/EchoLab.exe",
                 target = BuildTarget.StandaloneWindows64,
                 options = BuildOptions.None

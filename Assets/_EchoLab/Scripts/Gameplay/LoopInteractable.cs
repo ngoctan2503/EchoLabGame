@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace EchoLab.Gameplay
 {
-    public enum DeviceKind { Generator, Keycard, Reader, Alarm, Terminal, Journal, Relay, PracticeRelay, Speaker, SecurityReader, ChamberModel, ChamberPanel, CipherTerminal, Mirror, PumpPart, PumpBay, PumpStart, TrainingValve, AuthScanner, AuthLog, VerifyTerminal }
+    public enum DeviceKind { Generator, Keycard, Reader, Alarm, Terminal, Journal, Relay, PracticeRelay, Speaker, SecurityReader, ChamberModel, ChamberPanel, CipherTerminal, Mirror, PumpPart, PumpBay, PumpStart, TrainingValve, AuthScanner, AuthLog, VerifyTerminal, BreakerSwitch, BreakerModel, PowerLog, AlarmPanel, AuthPanel, CoreTerminal, PlanBoard }
 
     public sealed class LoopInteractable : MonoBehaviour
     {
@@ -30,6 +30,8 @@ namespace EchoLab.Gameplay
                     case DeviceKind.CipherTerminal: return game.Cipher.Prompt();
                     case DeviceKind.Mirror: return game.Optics.Prompt(this);
                     case DeviceKind.AuthScanner: case DeviceKind.AuthLog: case DeviceKind.VerifyTerminal: return game.Verify.Prompt(this);
+                    case DeviceKind.BreakerSwitch: case DeviceKind.BreakerModel: case DeviceKind.PowerLog: return game.Breakers.Prompt(this);
+                    case DeviceKind.AlarmPanel: case DeviceKind.AuthPanel: case DeviceKind.CoreTerminal: case DeviceKind.PlanBoard: return game.Core.Prompt(this);
                     case DeviceKind.PumpPart: case DeviceKind.PumpBay: case DeviceKind.PumpStart: case DeviceKind.TrainingValve: return game.Pump.Prompt(this);
                     case DeviceKind.SecurityReader: return game.AccessGranted ? "Cửa an ninh đã mở" : game.HasKeycard ? "E  /  Quét thẻ truy cập cấp cao" : "Cần thẻ truy cập cấp cao";
                     case DeviceKind.PracticeRelay: return "E  /  Thử relay mẫu (4 giây, không ảnh hưởng A/B/C)";
@@ -49,6 +51,13 @@ namespace EchoLab.Gameplay
             if (game == null || !game.IsPlaying) return false;
             if (kind == DeviceKind.Relay || kind == DeviceKind.PracticeRelay)
                 return game.Relays != null && game.Relays.Activate(this, echo);
+            if (kind == DeviceKind.AlarmPanel) return game.Core != null && game.Core.Alarm(this, echo);
+            if (kind == DeviceKind.AuthPanel) return game.Core != null && game.Core.Auth(this, echo);
+            if (kind == DeviceKind.CoreTerminal) return game.Core != null && game.Core.Shutdown(this, echo);
+            if (kind == DeviceKind.PlanBoard) return game.Core != null && game.Core.ReadPlan(this, echo);
+            if (kind == DeviceKind.BreakerSwitch) return game.Breakers != null && game.Breakers.ThrowBreaker(this, echo);
+            if (kind == DeviceKind.BreakerModel) return game.Breakers != null && game.Breakers.PlayModel(this, echo);
+            if (kind == DeviceKind.PowerLog) return game.Breakers != null && game.Breakers.OpenLog(this, echo);
             if (kind == DeviceKind.AuthScanner) return game.Verify != null && game.Verify.Scan(this, echo);
             if (kind == DeviceKind.AuthLog) return game.Verify != null && game.Verify.OpenLog(this, echo);
             if (kind == DeviceKind.VerifyTerminal) return game.Verify != null && game.Verify.UseTerminal(this, echo);

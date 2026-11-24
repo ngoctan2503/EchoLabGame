@@ -31,7 +31,7 @@ namespace EchoLab.Editor
             {
                 if (game.Player == null || game.playerCamera == null || game.spawn == null) errors.Add("Player references missing");
                 if (game.echoPrefab == null || game.echoMaterials.Length != 3) errors.Add("Echo references missing");
-                if (game.Relays == null && game.Calls == null && game.Chamber == null && game.Cipher == null && game.Optics == null && game.Pump == null && game.Verify == null && game.GetComponent<LevelTwoPuzzle>() == null
+                if (game.Relays == null && game.Calls == null && game.Chamber == null && game.Cipher == null && game.Optics == null && game.Pump == null && game.Verify == null && game.Breakers == null && game.Core == null && game.GetComponent<LevelTwoPuzzle>() == null
                     && (game.entryPlate == null || game.plateA == null || game.plateB == null)) errors.Add("Pressure plate references missing");
                 if (game.monster == null || game.monster.patrolPoints.Length < 3) errors.Add("Monster references missing");
                 if (game.scarePrefab == null) errors.Add("Shared jumpscare prefab missing");
@@ -47,7 +47,7 @@ namespace EchoLab.Editor
                         if (material == null || material.shader == null || !material.shader.isSupported) errors.Add("Invalid material: " + renderer.name);
                 if (!NavMesh.SamplePosition(game.monster.home.position, out _, 1f, NavMesh.AllAreas)) errors.Add("Monster home off NavMesh");
                 var path = new NavMeshPath();
-                if (game.GetComponent<LevelTwoPuzzle>() == null && game.GetComponent<LevelThreePuzzle>() == null && game.GetComponent<LevelFourPuzzle>() == null && game.GetComponent<LevelFivePuzzle>() == null && game.GetComponent<LevelSixPuzzle>() == null && game.GetComponent<LevelSevenPuzzle>() == null && game.GetComponent<LevelEightPuzzle>() == null && (!NavMesh.CalculatePath(new Vector3(-3.7f, 0, 30), new Vector3(-4.5f, 0, 23.5f), NavMesh.AllAreas, path)
+                if (game.GetComponent<LevelTwoPuzzle>() == null && game.GetComponent<LevelThreePuzzle>() == null && game.GetComponent<LevelFourPuzzle>() == null && game.GetComponent<LevelFivePuzzle>() == null && game.GetComponent<LevelSixPuzzle>() == null && game.GetComponent<LevelSevenPuzzle>() == null && game.GetComponent<LevelEightPuzzle>() == null && game.GetComponent<LevelNinePuzzle>() == null && game.GetComponent<LevelTenPuzzle>() == null && (!NavMesh.CalculatePath(new Vector3(-3.7f, 0, 30), new Vector3(-4.5f, 0, 23.5f), NavMesh.AllAreas, path)
                     || path.status != NavMeshPathStatus.PathComplete)) errors.Add("No complete NavMesh path to alarm");
             }
             Directory.CreateDirectory("Library/EchoLab");

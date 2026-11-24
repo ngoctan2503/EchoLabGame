@@ -30,11 +30,13 @@ namespace EchoLab.Gameplay
         public LevelSixPuzzle Optics { get; private set; }
         public LevelSevenPuzzle Pump { get; private set; }
         public LevelEightPuzzle Verify { get; private set; }
-        public int LevelNumber => Relays != null ? 2 : Calls != null ? 3 : Chamber != null ? 4 : Cipher != null ? 5 : Optics != null ? 6 : Pump != null ? 7 : Verify != null ? 8 : 1;
+        public LevelNinePuzzle Breakers { get; private set; }
+        public LevelTenPuzzle Core { get; private set; }
+        public int LevelNumber => Relays != null ? 2 : Calls != null ? 3 : Chamber != null ? 4 : Cipher != null ? 5 : Optics != null ? 6 : Pump != null ? 7 : Verify != null ? 8 : Breakers != null ? 9 : Core != null ? 10 : 1;
         /// <summary>Levels where the creature is only scenery behind glass: it never hears, chases or catches the player.</summary>
-        public bool CreatureSealed => Chamber != null || Cipher != null || Optics != null || Pump != null || Verify != null;
+        public bool CreatureSealed => Chamber != null || Cipher != null || Optics != null || Pump != null || Verify != null || Breakers != null || Core != null;
         /// <summary>Levels whose 90-second clock keeps running and whose creature stays lethal after the exit unlocks.</summary>
-        public bool ContinuousLevel => Relays != null || Calls != null || Chamber != null || Cipher != null || Optics != null || Pump != null || Verify != null;
+        public bool ContinuousLevel => Relays != null || Calls != null || Chamber != null || Cipher != null || Optics != null || Pump != null || Verify != null || Breakers != null || Core != null;
         public float loopDuration = 90f;
         public const int MaxEchoes = 3;
         public GamePhase Phase { get; private set; }
@@ -47,7 +49,7 @@ namespace EchoLab.Gameplay
         public bool HasKeycard { get; set; }
         public bool AccessGranted { get; set; }
         public bool EscapeUnlocked { get; private set; }
-        public bool CanSynchronize => Relays != null ? Relays.Stable : Chamber != null ? Chamber.Sealed : Cipher != null ? Cipher.Solved : Optics != null ? Optics.Done : Pump != null ? Pump.Running : Verify != null ? AccessGranted : Calls == null && Powered && HasKeycard && plateA.Occupied && plateB.Occupied;
+        public bool CanSynchronize => Relays != null ? Relays.Stable : Chamber != null ? Chamber.Sealed : Cipher != null ? Cipher.Solved : Optics != null ? Optics.Done : Pump != null ? Pump.Running : Verify != null ? AccessGranted : Breakers != null ? AccessGranted : Core != null ? AccessGranted : Calls == null && Powered && HasKeycard && plateA.Occupied && plateB.Occupied;
         public bool Guided => PlayerPrefs.GetInt("EchoLab.Guided", 1) == 1;
         public float Elapsed { get; private set; }
         public float Remaining => Mathf.Max(0, loopDuration - Elapsed);
@@ -82,6 +84,8 @@ namespace EchoLab.Gameplay
             Optics = GetComponent<LevelSixPuzzle>();
             Pump = GetComponent<LevelSevenPuzzle>();
             Verify = GetComponent<LevelEightPuzzle>();
+            Breakers = GetComponent<LevelNinePuzzle>();
+            Core = GetComponent<LevelTenPuzzle>();
             Application.targetFrameRate = 90;
             Time.timeScale = 1f;
             resetDevices = FindObjectsByType<LoopInteractable>(FindObjectsInactive.Include, FindObjectsSortMode.None);
@@ -118,14 +122,16 @@ namespace EchoLab.Gameplay
         public void StartLevel(int number)
         {
             Time.timeScale = 1f;
-            SceneManager.LoadScene(number == 8 ? EchoSceneCatalog.Level08 : number == 7 ? EchoSceneCatalog.Level07 : number == 6 ? EchoSceneCatalog.Level06 : number == 5 ? EchoSceneCatalog.Level05 : number == 4 ? EchoSceneCatalog.Level04 : number == 3 ? EchoSceneCatalog.Level03 : number == 2 ? EchoSceneCatalog.Level02 : EchoSceneCatalog.Level01);
+            SceneManager.LoadScene(number == 10 ? EchoSceneCatalog.Level10 : number == 9 ? EchoSceneCatalog.Level09 : number == 8 ? EchoSceneCatalog.Level08 : number == 7 ? EchoSceneCatalog.Level07 : number == 6 ? EchoSceneCatalog.Level06 : number == 5 ? EchoSceneCatalog.Level05 : number == 4 ? EchoSceneCatalog.Level04 : number == 3 ? EchoSceneCatalog.Level03 : number == 2 ? EchoSceneCatalog.Level02 : EchoSceneCatalog.Level01);
         }
 
         public void BeginFirstLoop()
         {
             ResetWorld();
             SetPhase(GamePhase.Playing);
-            if (Verify != null) Notify("LEVEL 08  /  NGƯỜI QUAN SÁT GIẢ", "Quét thử hai hình chiếu ở phòng đầu (E). M mở sơ đồ và kế hoạch hai Echo.");
+            if (Core != null) Notify("LEVEL 10  /  KHOẢNH KHẮC CUỐI CÙNG", "Đọc bảng kế hoạch ở phòng đầu (E). Mã xác thực nằm trong sổ tay (H, trang 4).");
+            else if (Breakers != null) Notify("LEVEL 09  /  TẮT TỪNG NHỊP THỞ", "Xem mô hình bộ ngắt ở phòng đầu (E). M mở sơ đồ và kế hoạch ba Echo.");
+            else if (Verify != null) Notify("LEVEL 08  /  NGƯỜI QUAN SÁT GIẢ", "Quét thử hai hình chiếu ở phòng đầu (E). M mở sơ đồ và kế hoạch hai Echo.");
             else if (Pump != null) Notify("LEVEL 07  /  DƯỚI MỰC NƯỚC", "Thử van ở phòng đầu (E). M mở sơ đồ và kế hoạch hai Echo giữ van.");
             else if (Optics != null) Notify("LEVEL 06  /  HÀNH LANG ÁNH SÁNG", "Thử gương ở phòng đầu (E). M mở sơ đồ và kế hoạch hai Echo.");
             else if (Cipher != null) Notify("LEVEL 05  /  NHỮNG CON SỐ BỊ CHE GIẤU", "Đọc bảng ví dụ và nhật ký ở phòng tư liệu. M mở sơ đồ và kế hoạch hai Echo giữ hai trạm giải mã.");
@@ -161,7 +167,7 @@ namespace EchoLab.Gameplay
             if (!EscapeUnlocked || ContinuousLevel) Elapsed += Time.deltaTime;
             if (Elapsed >= loopDuration) { RequestRewind(true); return; }
             if (Player.transform.position.y < -5) { Lose("Bạn đã rời khỏi vùng ổn định."); return; }
-            if (EscapeUnlocked && (Verify != null ? Verify.AtExit(Player.transform.position) : Pump != null ? Pump.AtExit(Player.transform.position) : Optics != null ? Optics.AtExit(Player.transform.position) : Cipher != null ? Cipher.AtExit(Player.transform.position) : Chamber != null ? Chamber.AtExit(Player.transform.position) : Calls != null ? Calls.AtExit(Player.transform.position) : Relays != null ? Relays.AtExit(Player.transform.position) : Player.transform.position.z > 53f)) { Win(); return; }
+            if (EscapeUnlocked && (Core != null ? Core.AtExit(Player.transform.position) : Breakers != null ? Breakers.AtExit(Player.transform.position) : Verify != null ? Verify.AtExit(Player.transform.position) : Pump != null ? Pump.AtExit(Player.transform.position) : Optics != null ? Optics.AtExit(Player.transform.position) : Cipher != null ? Cipher.AtExit(Player.transform.position) : Chamber != null ? Chamber.AtExit(Player.transform.position) : Calls != null ? Calls.AtExit(Player.transform.position) : Relays != null ? Relays.AtExit(Player.transform.position) : Player.transform.position.z > 53f)) { Win(); return; }
             int zone = Mathf.Clamp(Mathf.FloorToInt(Player.transform.position.z / 8), 0, 6);
             if (LevelNumber == 1 && zone > FurthestZone)
             {
@@ -243,7 +249,7 @@ namespace EchoLab.Gameplay
             if (rewindSave && recording != null && recording.frames.Count >= 2 && Elapsed >= 0.5f && Recordings.Count < MaxEchoes)
             {
                 recording.duration = Elapsed;
-                recording.label = Verify != null ? Verify.RecordingLabel(recording) : Pump != null ? Pump.RecordingLabel(recording) : Optics != null ? Optics.RecordingLabel(recording) : Cipher != null ? Cipher.RecordingLabel(recording) : Chamber != null ? Chamber.RecordingLabel(recording) : Calls != null ? Calls.RecordingLabel(recording) : Relays != null ? Relays.RecordingLabel(recording)
+                recording.label = Core != null ? Core.RecordingLabel(recording) : Breakers != null ? Breakers.RecordingLabel(recording) : Verify != null ? Verify.RecordingLabel(recording) : Pump != null ? Pump.RecordingLabel(recording) : Optics != null ? Optics.RecordingLabel(recording) : Cipher != null ? Cipher.RecordingLabel(recording) : Chamber != null ? Chamber.RecordingLabel(recording) : Calls != null ? Calls.RecordingLabel(recording) : Relays != null ? Relays.RecordingLabel(recording)
                     : entryPlate.Contains(Player.transform.position) ? "GIỮ CỬA 02"
                     : plateA.Contains(Player.transform.position) ? "GIỮ BÀN ĐẠP A"
                     : plateB.Contains(Player.transform.position) ? "GIỮ BÀN ĐẠP B" : "TUYẾN DI CHUYỂN";
@@ -290,6 +296,8 @@ namespace EchoLab.Gameplay
             Optics?.ResetForLoop();
             Pump?.ResetForLoop();
             Verify?.ResetForLoop();
+            Breakers?.ResetForLoop();
+            Core?.ResetForLoop();
             foreach (var echo in Echoes) echo.Restart();
             recording = new LoopRecording();
             CaptureFrame();
@@ -321,6 +329,8 @@ namespace EchoLab.Gameplay
         {
             if (EscapeUnlocked) return;
             EscapeUnlocked = true;
+            if (Core != null) { Core.OnEscapeUnlocked(); return; }
+            if (Breakers != null) { Breakers.OnEscapeUnlocked(); return; }
             if (Verify != null) { Verify.OnEscapeUnlocked(); return; }
             if (Pump != null) { Pump.OnEscapeUnlocked(); return; }
             if (Optics != null) { Optics.OnEscapeUnlocked(); return; }
@@ -351,7 +361,7 @@ namespace EchoLab.Gameplay
         {
             if (Phase != GamePhase.Scare) return;
             SetPhase(fatal ? GamePhase.GameOver : GamePhase.Playing);
-            if (!fatal) Notify("BẠN ĐÃ BỊ PHÁT HIỆN", Verify != null ? "Quay lại và thử lại." : Pump != null ? "Quay lại bệ an toàn và thử lại." : Optics != null ? "Báo động đã bật. Đợi gương cuối mở khóa rồi chỉnh lại, xoay từng nấc." : Cipher != null ? "Camera đã ghi lại bạn. Quay lại bệ và thử lại." : Chamber != null ? "Quay lại bên trong buồng và thử lại. Sinh vật ngoài lớp kính không vào được."
+            if (!fatal) Notify("BẠN ĐÃ BỊ PHÁT HIỆN", Core != null || Breakers != null || Verify != null ? "Quay lại và thử lại." : Pump != null ? "Quay lại bệ an toàn và thử lại." : Optics != null ? "Báo động đã bật. Đợi gương cuối mở khóa rồi chỉnh lại, xoay từng nấc." : Cipher != null ? "Camera đã ghi lại bạn. Quay lại bệ và thử lại." : Chamber != null ? "Quay lại bên trong buồng và thử lại. Sinh vật ngoài lớp kính không vào được."
                 : Calls != null
                 ? "Chạy ra xa khỏi tầm nhìn và nấp sau dãy tủ. Tiếng loa chỉ kéo sinh vật, không che mắt nó."
                 : Relays != null

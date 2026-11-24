@@ -119,21 +119,21 @@ namespace EchoLab.Gameplay
             var key = UnityEngine.InputSystem.Keyboard.current;
             if (key != null && key.mKey.wasPressedThisFrame) { helpPage = 3; game.OpenHelp(); return; }
             int z = Mathf.Clamp(Mathf.FloorToInt(game.Player.transform.position.z / 8), 0, 6);
-            zone.text = game.Verify != null ? game.Verify.Zone(game.Player.transform.position) : game.Pump != null ? game.Pump.Zone(game.Player.transform.position) : game.Optics != null ? game.Optics.Zone(game.Player.transform.position) : game.Cipher != null ? game.Cipher.Zone(game.Player.transform.position) : game.Chamber != null ? game.Chamber.Zone(game.Player.transform.position) : game.Calls != null ? game.Calls.Zone(game.Player.transform.position) : game.Relays != null ? game.Relays.Zone(game.Player.transform.position) : zones[z];
+            zone.text = game.Core != null ? game.Core.Zone(game.Player.transform.position) : game.Breakers != null ? game.Breakers.Zone(game.Player.transform.position) : game.Verify != null ? game.Verify.Zone(game.Player.transform.position) : game.Pump != null ? game.Pump.Zone(game.Player.transform.position) : game.Optics != null ? game.Optics.Zone(game.Player.transform.position) : game.Cipher != null ? game.Cipher.Zone(game.Player.transform.position) : game.Chamber != null ? game.Chamber.Zone(game.Player.transform.position) : game.Calls != null ? game.Calls.Zone(game.Player.transform.position) : game.Relays != null ? game.Relays.Zone(game.Player.transform.position) : zones[z];
             loop.text = "VÒNG " + game.LoopNumber.ToString("00") + "   /   " + game.Recordings.Count + " ECHO";
             int seconds = Mathf.CeilToInt(game.Remaining);
             timer.text = game.EscapeUnlocked && !game.ContinuousLevel ? "ỔN ĐỊNH" : (seconds / 60).ToString("00") + ":" + (seconds % 60).ToString("00");
             timer.color = game.Remaining < 15 && (!game.EscapeUnlocked || game.ContinuousLevel) ? Amber : Cyan;
             timerFill.fillAmount = game.Remaining / game.loopDuration;
             prompt.text = game.FocusedDevice != null ? game.FocusedDevice.Prompt : !game.Player.HasControl ? "Nhấp chuột để điều khiển" : "";
-            equipment.text = game.Verify != null ? game.Verify.HudStatus() : game.Pump != null ? game.Pump.HudStatus() : game.Optics != null ? game.Optics.HudStatus() : game.Cipher != null ? game.Cipher.HudStatus() : game.Chamber != null ? game.Chamber.HudStatus() : game.Calls != null ? game.Calls.HudStatus() : game.Relays != null ? game.Relays.HudStatus() : (game.Powered ? "●  NGUỒN ĐIỆN" : "○  MẤT NGUỒN") + "     " + (game.HasKeycard ? "●  THẺ TỪ" : "○  CHƯA CÓ THẺ")
+            equipment.text = game.Core != null ? game.Core.HudStatus() : game.Breakers != null ? game.Breakers.HudStatus() : game.Verify != null ? game.Verify.HudStatus() : game.Pump != null ? game.Pump.HudStatus() : game.Optics != null ? game.Optics.HudStatus() : game.Cipher != null ? game.Cipher.HudStatus() : game.Chamber != null ? game.Chamber.HudStatus() : game.Calls != null ? game.Calls.HudStatus() : game.Relays != null ? game.Relays.HudStatus() : (game.Powered ? "●  NGUỒN ĐIỆN" : "○  MẤT NGUỒN") + "     " + (game.HasKeycard ? "●  THẺ TỪ" : "○  CHƯA CÓ THẺ")
                 + "\n" + (game.plateA.Occupied ? "●" : "○") + "  A       " + (game.plateB.Occupied ? "●" : "○") + "  B";
             for (int i = 0; i < 3; i++)
             {
                 bool exists = game.Recordings.Count > i;
                 echoLabels[i].text = exists ? "ECHO 0" + (i + 1) + "   /   " + game.Recordings[i].label + "\n"
                     + (game.Elapsed >= game.Recordings[i].duration ? (game.ContinuousLevel ? "ĐÃ PHÁT XONG  /  ĐỨNG CHỜ" : "ĐANG GIỮ VỊ TRÍ CUỐI") : "ĐANG PHÁT LẠI  •  " + Mathf.FloorToInt(game.Elapsed) + "s")
-                    : "ECHO 0" + (i + 1) + "   /   CHƯA CÓ BẢN GHI\n" + (game.Verify != null ? "Mã sẽ cấp  REC-" + game.Verify.Code(i) + "  /  đứng lên bệ thật rồi giữ R" : game.Pump != null ? "Đứng yên trên bệ van rồi giữ R" : game.Optics != null ? "Đứng yên trên bệ trạm rồi giữ R" : game.Cipher != null ? "Đứng yên trên bệ trạm rồi giữ R" : game.Chamber != null ? "Giữ bàn đạp, bước ra rồi giữ R" : game.Calls != null ? "Bật loa đúng lúc rồi giữ R" : game.Relays != null ? "Bật relay đúng lúc rồi giữ R" : "Đứng vào vị trí rồi giữ R");
+                    : "ECHO 0" + (i + 1) + "   /   CHƯA CÓ BẢN GHI\n" + (game.Core != null ? (i == 0 ? "Vai trò gợi ý: giữ nguồn lõi rồi giữ R" : i == 1 ? "Vai trò gợi ý: bật báo động α rồi β rồi giữ R" : "Vai trò gợi ý: giữ rồi nhả bệ cách ly rồi giữ R") : game.Breakers != null ? (i == 0 ? "Vai trò gợi ý: giữ trạm cho phép rồi giữ R" : i == 1 ? "Vai trò gợi ý: cắt bộ ngắt A rồi giữ R" : "Vai trò gợi ý: cắt bộ ngắt B rồi giữ R") : game.Verify != null ? "Mã sẽ cấp  REC-" + game.Verify.Code(i) + "  /  đứng lên bệ thật rồi giữ R" : game.Pump != null ? "Đứng yên trên bệ van rồi giữ R" : game.Optics != null ? "Đứng yên trên bệ trạm rồi giữ R" : game.Cipher != null ? "Đứng yên trên bệ trạm rồi giữ R" : game.Chamber != null ? "Giữ bàn đạp, bước ra rồi giữ R" : game.Calls != null ? "Bật loa đúng lúc rồi giữ R" : game.Relays != null ? "Bật relay đúng lúc rồi giữ R" : "Đứng vào vị trí rồi giữ R");
                 echoLabels[i].color = exists ? White : Muted;
             }
             resetFill.fillAmount = game.ResetHoldProgress;
@@ -142,7 +142,9 @@ namespace EchoLab.Gameplay
             threat.text = game.monster.State == MonsterState.Chase ? "ĐÃ BỊ PHÁT HIỆN  /  CHẠY ĐẾN KHU AN TOÀN"
                 : game.monster.Suspicion > 0.1f ? "SINH VẬT ĐANG NHÌN THẤY BẠN  /  NÚP SAU VẬT CẢN"
                 : game.monster.IsDistracted && z >= 2 && z <= 4 ? "SINH VẬT ĐANG ĐIỀU TRA TIẾNG ĐỘNG" : "";
-            if (game.Verify != null) threat.text = game.Verify.WaitingText();
+            if (game.Core != null) threat.text = game.Core.WaitingText();
+            else if (game.Breakers != null) threat.text = game.Breakers.WaitingText();
+            else if (game.Verify != null) threat.text = game.Verify.WaitingText();
             else if (game.Pump != null) threat.text = game.Pump.WaitingText();
             else if (game.Optics != null) threat.text = game.Optics.WaitingText();
             else if (game.Cipher != null) threat.text = game.Cipher.WaitingText();
@@ -159,6 +161,20 @@ namespace EchoLab.Gameplay
         private void UpdateObjective(int z)
         {
             string title, detail;
+            if (game.Core != null)
+            {
+                game.Core.Objective(out title, out detail);
+                task.text = title;
+                hint.text = game.Guided ? detail : "Nguồn, báo động, cách ly, xác thực rồi ngắt lõi trong 25 giây. M xem kế hoạch; giữ R để lưu Echo.";
+                return;
+            }
+            if (game.Breakers != null)
+            {
+                game.Breakers.Objective(out title, out detail);
+                task.text = title;
+                hint.text = game.Guided ? detail : "Cắt A khi trạm đang được giữ; B chỉ sau A; C chỉ sau B. M xem kế hoạch; giữ R để lưu Echo.";
+                return;
+            }
             if (game.Verify != null)
             {
                 game.Verify.Objective(out title, out detail);
@@ -247,7 +263,7 @@ namespace EchoLab.Gameplay
             Panel(overlay, "Backdrop", 0, 0, 1920, 1080, new Color(0.012f, 0.025f, 0.04f, 0.91f));
             ImageAt(overlay, "Top edge", 100, 89, 1720, 2, new Color(Cyan.r, Cyan.g, Cyan.b, 0.25f));
             Label(overlay, "ECHO LAB     /     DỰ ÁN CỘNG HƯỞNG THỜI GIAN", 100, 48, 1300, 30, 18, Cyan, FontStyle.Bold);
-            Label(overlay, "CƠ SỞ 07     •     TẦNG −0" + game.LevelNumber, 1400, 48, 420, 30, 17, Muted, FontStyle.Normal, TextAnchor.MiddleRight);
+            Label(overlay, "CƠ SỞ 07     •     TẦNG −" + game.LevelNumber.ToString("00"), 1400, 48, 420, 30, 17, Muted, FontStyle.Normal, TextAnchor.MiddleRight);
             Label(overlay, "UNITY 6  /  FIRST-PERSON HORROR PUZZLE", 100, 1017, 1200, 25, 16, Muted);
             Label(overlay, "KHÔNG AI THOÁT KHỎI ĐÂY MỘT MÌNH.", 1200, 1017, 620, 25, 16, Muted, FontStyle.Normal, TextAnchor.MiddleRight);
             if (game.Phase == GamePhase.Help) { DrawGuide(); return; }
@@ -288,10 +304,11 @@ namespace EchoLab.Gameplay
 
         private void DrawLevelSelect()
         {
-            Label(overlay, "CHỌN CHƯƠNG THÍ NGHIỆM", 130, 60, 1600, 70, 46, White, FontStyle.Bold);
-            Label(overlay, "Mỗi level có bộ Echo riêng. Bắt đầu màn sẽ tạo một phiên mới.", 130, 125, 1600, 36, 21, Muted);
+            Label(overlay, "CHỌN CHƯƠNG THÍ NGHIỆM", 130, 36, 1600, 70, 44, White, FontStyle.Bold);
+            Label(overlay, "Mỗi level có bộ Echo riêng. Bắt đầu màn sẽ tạo một phiên mới.", 130, 96, 1600, 36, 20, Muted);
             string[] titles = { "01  /  TỈNH THỨC    →", "02  /  DÒNG ĐIỆN CUỐI CÙNG    →", "03  /  TIẾNG GỌI TRONG BÓNG TỐI    →", "04  /  BUỒNG CÁCH LY    →",
-                "05  /  NHỮNG CON SỐ BỊ CHE GIẤU    →", "06  /  HÀNH LANG ÁNH SÁNG    →", "07  /  DƯỚI MỰC NƯỚC    →", "08  /  NGƯỜI QUAN SÁT GIẢ    →" };
+                "05  /  NHỮNG CON SỐ BỊ CHE GIẤU    →", "06  /  HÀNH LANG ÁNH SÁNG    →", "07  /  DƯỚI MỰC NƯỚC    →", "08  /  NGƯỜI QUAN SÁT GIẢ    →", "09  /  TẮT TỪNG NHỊP THỞ    →",
+                "10  /  KHOẢNH KHẮC CUỐI CÙNG    →" };
             string[] notes = { "Học vòng lặp 90 giây, giữ bàn đạp và phối hợp ba Echo để mở lõi.",
                 "Đồng bộ relay A → B → C trong cửa sổ 8 giây, rồi chạy tới thang máy.",
                 "Dùng hai loa để dẫn sinh vật đi chỗ khác, lấy thẻ truy cập rồi mở cửa an ninh.",
@@ -299,14 +316,133 @@ namespace EchoLab.Gameplay
                 "Giữ hai trạm giải mã bằng Echo, đọc ba màn hình rồi nhập mã truy cập.",
                 "Hai Echo giữ hai gương đúng góc; bạn chỉnh gương cuối để tia laser tới bộ thu.",
                 "Hai Echo giữ hai van, bạn mang rotor sửa máy bơm trước khi nước dâng quá vạch 3.",
-                "Phân biệt Echo thật với hình chiếu giả bằng mã xác thực, rồi mở hai điểm kiểm soát." };
-            for (int i = 0; i < 8; i++)
+                "Phân biệt Echo thật với hình chiếu giả bằng mã xác thực, rồi mở hai điểm kiểm soát.",
+                "Một Echo giữ trạm, hai Echo cắt A và B, bạn cắt C để cô lập từng nhánh nguồn.",
+                "Ba Echo giữ nguồn, dẫn sinh vật đi và nhả cách ly; bạn xác thực rồi ngắt lõi E–09." };
+            for (int i = 0; i < 10; i++)
             {
                 int level = i + 1;
-                Button(overlay, titles[i], 130, 170 + i * 92, 1600, 52, () => game.StartLevel(level), true);
-                Label(overlay, notes[i], 155, 225 + i * 92, 1550, 30, 18, White);
+                Button(overlay, titles[i], 130, 140 + i * 77, 1600, 46, () => game.StartLevel(level), true);
+                Label(overlay, notes[i], 155, 189 + i * 77, 1550, 26, 16, White);
             }
             Button(overlay, "←  QUAY LẠI", 130, 928, 610, 58, () => { menuPage = "main"; RefreshPhase(); });
+        }
+        private void DrawBreakerBriefing()
+        {
+            Label(overlay, "LEVEL 09  /  TẮT TỪNG NHỊP THỞ", 130, 160, 1600, 35, 20, Cyan, FontStyle.Bold);
+            Label(overlay, "Mỗi lần ngắt điện,\nđường đi lại đổi.", 130, 225, 1600, 180, 62, White, FontStyle.Bold);
+            Label(overlay, "Giữ trạm cho phép, cắt ba bộ ngắt theo thứ tự A, B, C để cô lập từng nhánh nguồn và mở lối vào lõi E–09.", 130, 446, 1600, 50, 28, White);
+            GuideStep(130, 570, "01", "TRẠM CHO PHÉP", "Có người hoặc Echo đứng trên trạm thì các\nbộ ngắt mới hoạt động.");
+            GuideStep(710, 570, "02", "A  →  B  →  C", "A mở cổng A. B mở cổng B và đóng tuyến\ncũ. C mở lối vào lõi.");
+            GuideStep(1290, 570, "03", "XEM TRƯỚC KHI CẮT", "Nhìn vào bộ ngắt: bảng báo cửa nào mở, cửa\nnào đóng và nhánh nào tắt đèn.");
+            Button(overlay, "TÔI ĐÃ HIỂU  /  VÀO KHU CẤP NGUỒN    →", 130, 855, 1050, 76, game.BeginFirstLoop, true);
+            Label(overlay, "WASD: đi  /  E: bộ ngắt, mô hình, nhật ký  /  giữ R: lưu Echo  /  H: sổ tay  /  M: sơ đồ. Đọc sổ tay không mất thời gian.", 130, 954, 1670, 40, 20, Muted);
+        }
+
+        private void DrawBreakerGuide()
+        {
+            string[] titles = { "Điều khiển & trạm cho phép", "Chuỗi bộ ngắt", "Kế hoạch bốn vòng", "Sơ đồ khu cấp nguồn" };
+            helpPage = Mathf.Clamp(helpPage, 0, 3);
+            Label(overlay, "SỔ TAY LEVEL 09   /   " + (helpPage + 1) + "–04", 130, 155, 1600, 28, 19, Cyan, FontStyle.Bold);
+            Label(overlay, titles[helpPage], 130, 215, 1650, 100, 57, White, FontStyle.Bold);
+            if (helpPage == 0)
+            {
+                TextBlock("TRẠM CHO PHÉP", "Bệ ở hành lang trung tâm. Nó phải có người hoặc Echo đứng yên trên đó vào lúc bạn cắt một bộ ngắt. Bạn không thể vừa giữ trạm vừa cắt bộ ngắt ở xa, nên cần Echo giữ trạm.", 355);
+                TextBlock("MÔ HÌNH VÀ NHẬT KÝ", "Phòng đầu có mô hình nhỏ (E) chạy 14 giây và nhật ký nguồn cho biết trạng thái từng cổng. Cả hai không mất thời gian khi đọc và không bị ghi vào Echo.", 515);
+                TextBlock("THỬ LẠI KHÔNG MẤT GÌ", "Giữ R để lưu Echo hoặc làm lại vòng. ESC → Bỏ Echo cuối nếu ghi sai. Trạng thái bộ ngắt, cổng và đèn trở về ban đầu ở mỗi vòng.", 675);
+            }
+            else if (helpPage == 1)
+            {
+                TextBlock("BỘ NGẮT A", "Cắt khi trạm đang được giữ. Mở cổng A và đưa nhánh 1 vào ánh đèn khẩn cấp. Đây là bước đầu tiên của chuỗi.", 355);
+                TextBlock("BỘ NGẮT B  (CHỈ SAU A)", "Mở cổng B, đóng tuyến cũ phía tây và cô lập nhánh 2. Cắt B trước A sẽ bị khóa. Tuyến cũ đóng không làm bạn mắc kẹt vì hành lang chính vẫn mở.", 515);
+                TextBlock("BỘ NGẮT C  (CHỈ SAU B)", "Cô lập nhánh cuối và mở lối vào lõi E–09. Trạm cho phép vẫn phải được giữ vào lúc cắt C.", 675);
+            }
+            else if (helpPage == 2)
+            {
+                TextBlock("VÒNG 1  /  ECHO 01 GIỮ TRẠM", "Đi đến trạm cho phép ở hành lang trung tâm, đứng yên đến hết vòng rồi giữ R. Điểm cuối bản ghi phải nằm trên trạm.", 355);
+                TextBlock("VÒNG 2  /  ECHO 02 CẮT A", "Echo 01 giữ trạm. Bạn đến bộ ngắt A (tường bên phải), nhấn E, rồi giữ R. Cổng A sẽ mở ở đúng thời điểm đó trong các vòng sau.", 515);
+                TextBlock("VÒNG 3  /  ECHO 03 CẮT B   —   VÒNG 4  /  BẠN CẮT C", "Vòng 3: qua cổng A khi Echo 02 đã cắt, cắt B. Vòng 4: chờ hai cổng mở, đến bộ ngắt C, nhấn E khi trạm còn được giữ rồi vào lõi.", 675);
+            }
+            else
+            {
+                ImageAt(overlay, "Prep room", 280, 790, 260, 80, new Color(0.04f, 0.11f, 0.14f));
+                ImageAt(overlay, "Hub", 270, 640, 280, 120, new Color(0.04f, 0.11f, 0.14f));
+                ImageAt(overlay, "Branch 2", 270, 500, 280, 110, new Color(0.04f, 0.11f, 0.14f));
+                ImageAt(overlay, "Branch 3", 270, 360, 280, 110, new Color(0.06f, 0.16f, 0.12f));
+                ImageAt(overlay, "Gate A", 380, 615, 80, 14, Amber);
+                ImageAt(overlay, "Gate B", 380, 475, 80, 14, Amber);
+                ImageAt(overlay, "Old route", 240, 700, 14, 150, new Color(0.5f, 0.3f, 0.1f));
+                Label(overlay, "NHÁNH 3  /  BỘ NGẮT C", 275, 400, 270, 40, 17, White, FontStyle.Bold, TextAnchor.MiddleCenter);
+                Label(overlay, "NHÁNH 2  /  BỘ NGẮT B", 275, 540, 270, 40, 17, Cyan, FontStyle.Bold, TextAnchor.MiddleCenter);
+                Label(overlay, "NHÁNH 1  /  TRẠM + A", 275, 680, 270, 40, 17, Cyan, FontStyle.Bold, TextAnchor.MiddleCenter);
+                Label(overlay, "PHÒNG CHUẨN BỊ", 290, 815, 230, 40, 17, Cyan, FontStyle.Bold, TextAnchor.MiddleCenter);
+                Label(overlay, "NHỚ BA ĐIỀU", 1030, 355, 700, 50, 33, Cyan, FontStyle.Bold);
+                Label(overlay, "01  Cần người hoặc Echo giữ trạm lúc cắt: ba Echo là giữ trạm, cắt A, cắt B; bạn cắt C.\n\n02  Thứ tự cố định A → B → C; cắt sai thứ tự bị khóa và ghi vào nhật ký.\n\n03  Mỗi cú cắt làm một nhánh tối đi; đường tây cũ đóng sau B nhưng lối chính luôn thông.", 1030, 440, 710, 425, 27, White);
+            }
+            Button(overlay, "←  TRANG TRƯỚC", 130, 928, 430, 58, () => { helpPage = (helpPage + 3) % 4; RefreshPhase(); });
+            Button(overlay, "TRANG SAU  →", 590, 928, 430, 58, () => { helpPage = (helpPage + 1) % 4; RefreshPhase(); });
+            Button(overlay, "ĐÓNG SỔ TAY", 1300, 928, 480, 58, game.CloseOverlay, true);
+        }
+
+        private void DrawCoreBriefing()
+        {
+            Label(overlay, "LEVEL 10  /  KHOẢNH KHẮC CUỐI CÙNG", 130, 160, 1600, 35, 20, Cyan, FontStyle.Bold);
+            Label(overlay, "Ba Echo mua cho bạn\nmột khoảng thời gian.", 130, 225, 1600, 180, 62, White, FontStyle.Bold);
+            Label(overlay, "Giữ nguồn, dẫn sinh vật đi, bịt kín lõi sau lưng bạn rồi xác thực và ngắt lõi E–09 trước khi cửa sổ đồng bộ đóng.", 130, 446, 1600, 50, 28, White);
+            GuideStep(130, 570, "01", "ECHO 1  /  NGUỒN", "Đứng yên trên bệ NGUỒN đến hết vòng.\nKhông có nguồn thì báo động và máy tính khóa.");
+            GuideStep(710, 570, "02", "ECHO 2  /  BÁO ĐỘNG", "Bật α rồi β trong 25 giây. Sinh vật rời tuyến,\ncửa chắn mở 30 giây.");
+            GuideStep(1290, 570, "03", "ECHO 3  /  CÁCH LY", "Giữ bệ CÁCH LY rồi nhả khi bạn đã ở trong\nlõi: cửa sau đóng lại.");
+            Button(overlay, "TÔI ĐÃ HIỂU  /  VÀO KHU LÕI    →", 130, 855, 1050, 76, game.BeginFirstLoop, true);
+            Label(overlay, "WASD: đi  /  E: tương tác  /  giữ R: lưu Echo  /  H: sổ tay (mã xác thực ở trang 4)  /  M: sơ đồ. Đọc sổ tay không mất thời gian.", 130, 954, 1670, 40, 20, Muted);
+        }
+
+        private void DrawCoreGuide()
+        {
+            string[] titles = { "Ba hệ thống của lõi", "Vai trò ba Echo", "Kế hoạch bốn vòng", "Sổ tay: mã xác thực và sơ đồ" };
+            helpPage = Mathf.Clamp(helpPage, 0, 3);
+            Label(overlay, "SỔ TAY LEVEL 10   /   " + (helpPage + 1) + "–04", 130, 155, 1600, 28, 19, Cyan, FontStyle.Bold);
+            Label(overlay, titles[helpPage], 130, 215, 1650, 100, 57, White, FontStyle.Bold);
+            if (helpPage == 0)
+            {
+                TextBlock("NGUỒN LÕI", "Bệ NGUỒN ở sảnh đầu tiên. Phải có người hoặc Echo đứng trên đó khi bật báo động và khi ngắt lõi. Mất nguồn thì mọi thứ khóa lại.", 355);
+                TextBlock("BÁO ĐỘNG VÀ CỬA CHẮN", "α rồi β trong 25 giây dẫn sinh vật rời tuyến. Cửa chắn mở 30 giây sau β rồi đóng lại khi sinh vật quay về.", 515);
+                TextBlock("CÁCH LY VÀ ĐỒNG BỘ", "Bệ CÁCH LY giữ cửa sau mở. Khi bệ được nhả lúc bạn ở trong lõi, cửa đóng và cửa sổ đồng bộ 25 giây bắt đầu. Máy tính chỉ ngắt lõi khi nguồn, cách ly và xác thực đều hợp lệ.", 675);
+            }
+            else if (helpPage == 1)
+            {
+                TextBlock("ECHO 1  /  GIỮ NGUỒN", "Đến bệ NGUỒN sớm, đứng yên đến hết vòng rồi giữ R. Điểm cuối bản ghi phải nằm trên bệ.", 355);
+                TextBlock("ECHO 2  /  BÁO ĐỘNG α → β", "Khi Echo 1 đã giữ nguồn, bật α rồi β cách nhau không quá 25 giây. Bảng kế hoạch (E ở phòng đầu) hiển thị thời điểm bạn đã ghi.", 515);
+                TextBlock("ECHO 3  /  GIỮ RỒI NHẢ CÁCH LY", "Qua cửa chắn khi nó mở, đứng trên bệ CÁCH LY, chờ đến khoảng giây 35 rồi bước ra và giữ R. Bản ghi phải kết thúc sau bước nhả.", 675);
+            }
+            else if (helpPage == 2)
+            {
+                TextBlock("VÒNG 1 VÀ 2  /  NGUỒN VÀ BÁO ĐỘNG", "Vòng 1: ghi Echo 1 giữ nguồn. Vòng 2: Echo 1 giữ nguồn, bạn bật α rồi β và ghi Echo 2.", 355);
+                TextBlock("VÒNG 3  /  CÁCH LY", "Hai Echo đầu thực hiện bước của chúng. Bạn qua cửa chắn lúc nó mở, đứng trên bệ CÁCH LY đến khoảng giây 35 rồi bước ra, ghi Echo 3.", 515);
+                TextBlock("VÒNG 4  /  BẠN NGẮT LÕI", "Qua cửa chắn và cửa sau khi bệ CÁCH LY có Echo, đứng trong lõi chờ cửa đóng, xác thực bằng mã trong sổ tay rồi ngắt lõi trong 25 giây.", 675);
+            }
+            else
+            {
+                string code = game.Core != null ? game.Core.AuthCode : "----";
+                Label(overlay, "MÃ XÁC THỰC LÕI  (phiên này)", 130, 340, 900, 40, 26, Cyan, FontStyle.Bold);
+                Label(overlay, code, 130, 385, 900, 130, 100, White, FontStyle.Bold);
+                Label(overlay, "Trong lõi có ba bảng AUTH 1–3, mỗi bảng ghi một mã. Chỉ bảng có mã trùng với mã này mới chấp nhận xác thực. Mã đổi mỗi lần chơi lại.", 130, 540, 900, 130, 24, White);
+                ImageAt(overlay, "Prep", 1260, 790, 260, 80, new Color(0.04f, 0.11f, 0.14f));
+                ImageAt(overlay, "Power hall", 1250, 690, 280, 70, new Color(0.04f, 0.11f, 0.14f));
+                ImageAt(overlay, "Alarm hall", 1250, 590, 280, 70, new Color(0.04f, 0.11f, 0.14f));
+                ImageAt(overlay, "Anteroom", 1250, 490, 280, 70, new Color(0.04f, 0.11f, 0.14f));
+                ImageAt(overlay, "Core", 1250, 380, 280, 80, new Color(0.06f, 0.16f, 0.12f));
+                ImageAt(overlay, "Shutter", 1350, 570, 80, 12, Amber);
+                ImageAt(overlay, "Rear door", 1350, 470, 80, 12, Amber);
+                Label(overlay, "LÕI  /  AUTH + MÁY TÍNH", 1255, 410, 270, 40, 16, White, FontStyle.Bold, TextAnchor.MiddleCenter);
+                Label(overlay, "TIỀN SẢNH  /  BỆ CÁCH LY", 1255, 510, 270, 40, 16, Cyan, FontStyle.Bold, TextAnchor.MiddleCenter);
+                Label(overlay, "SẢNH BÁO ĐỘNG  /  α β", 1255, 610, 270, 40, 16, Cyan, FontStyle.Bold, TextAnchor.MiddleCenter);
+                Label(overlay, "SẢNH NGUỒN  /  BỆ NGUỒN", 1255, 710, 270, 40, 16, Cyan, FontStyle.Bold, TextAnchor.MiddleCenter);
+                Label(overlay, "PHÒNG CHUẨN BỊ", 1270, 810, 230, 40, 16, Cyan, FontStyle.Bold, TextAnchor.MiddleCenter);
+                Label(overlay, "NHỚ BA ĐIỀU:  nguồn phải được giữ  /  bạn phải ở trong lõi lúc cửa đóng  /  ngắt lõi trong 25 giây.", 130, 720, 1000, 120, 24, White);
+            }
+            Button(overlay, "←  TRANG TRƯỚC", 130, 928, 430, 58, () => { helpPage = (helpPage + 3) % 4; RefreshPhase(); });
+            Button(overlay, "TRANG SAU  →", 590, 928, 430, 58, () => { helpPage = (helpPage + 1) % 4; RefreshPhase(); });
+            Button(overlay, "ĐÓNG SỔ TAY", 1300, 928, 480, 58, game.CloseOverlay, true);
         }
 
         private void DrawVerifyBriefing()
@@ -769,6 +905,8 @@ namespace EchoLab.Gameplay
 
         private void DrawBriefing()
         {
+            if (game.Core != null) { DrawCoreBriefing(); return; }
+            if (game.Breakers != null) { DrawBreakerBriefing(); return; }
             if (game.Verify != null) { DrawVerifyBriefing(); return; }
             if (game.Pump != null) { DrawPumpBriefing(); return; }
             if (game.Optics != null) { DrawOpticsBriefing(); return; }
@@ -795,6 +933,8 @@ namespace EchoLab.Gameplay
 
         private void DrawGuide()
         {
+            if (game.Core != null) { DrawCoreGuide(); return; }
+            if (game.Breakers != null) { DrawBreakerGuide(); return; }
             if (game.Verify != null) { DrawVerifyGuide(); return; }
             if (game.Pump != null) { DrawPumpGuide(); return; }
             if (game.Optics != null) { DrawOpticsGuide(); return; }
@@ -874,6 +1014,10 @@ namespace EchoLab.Gameplay
         {
             Label(overlay, label, 130, y, 600, 40, 28, White);
             var rect = Panel(overlay, label + " slider", 800, y + 6, 800, 36, Color.clear);
+            // The slider only receives pointer events through a raycast target; HUD images are non-raycast by default,
+            // so an invisible hit area covers the whole track and the handle accepts the pointer too.
+            var hitArea = rect.gameObject.AddComponent<Image>();
+            hitArea.color = new Color(0f, 0f, 0f, 0.004f); hitArea.raycastTarget = true;
             var slider = rect.gameObject.AddComponent<Slider>();
             ImageAt(rect, "Rail", 0, 14, 800, 6, new Color(0.1f, 0.21f, 0.26f));
             var area = Panel(rect, "Handle area", 13, 0, 774, 36, Color.clear);
@@ -881,6 +1025,7 @@ namespace EchoLab.Gameplay
             handle.rectTransform.pivot = Vector2.one * 0.5f;
             handle.rectTransform.sizeDelta = new Vector2(22, 0);
             handle.rectTransform.anchoredPosition = Vector2.zero;
+            handle.raycastTarget = true;
             slider.handleRect = handle.rectTransform;
             slider.targetGraphic = handle;
             slider.minValue = min; slider.maxValue = max; slider.wholeNumbers = whole;
@@ -901,9 +1046,13 @@ namespace EchoLab.Gameplay
         {
             if (victory)
             {
-                Label(overlay, "HOÀN THÀNH  /  LEVEL 0" + game.LevelNumber, 130, 175, 1620, 35, 20, Cyan, FontStyle.Bold);
-                Label(overlay, game.Verify != null ? "THẬT HAY GIẢ,\nBẠN ĐÃ PHÂN BIỆT." : game.Pump != null ? "NƯỚC\nĐANG RÚT." : game.Optics != null ? "TIA SÁNG\nĐÃ TÌM RA LỐI." : game.Cipher != null ? "MÃ ĐÃ\nĐƯỢC GIẢI." : game.Chamber != null ? "BUỒNG ĐÃ\nCÁCH LY." : game.Calls != null ? "CÁNH CỬA\nĐÃ MỞ." : game.Relays != null ? "DÒNG ĐIỆN\nVẪN CÒN." : "THANG MÁY\nĐANG CHỜ.", 120, 250, 1620, 228, 90, White, FontStyle.Bold);
-                Label(overlay, game.Verify != null
+                Label(overlay, "HOÀN THÀNH  /  LEVEL " + game.LevelNumber.ToString("00"), 130, 175, 1620, 35, 20, Cyan, FontStyle.Bold);
+                Label(overlay, game.Core != null ? "VÒNG LẶP\nĐÃ ĐƯỢC PHÁ." : game.Breakers != null ? "CÁC NHỊP THỞ\nĐÃ TẮT." : game.Verify != null ? "THẬT HAY GIẢ,\nBẠN ĐÃ PHÂN BIỆT." : game.Pump != null ? "NƯỚC\nĐANG RÚT." : game.Optics != null ? "TIA SÁNG\nĐÃ TÌM RA LỐI." : game.Cipher != null ? "MÃ ĐÃ\nĐƯỢC GIẢI." : game.Chamber != null ? "BUỒNG ĐÃ\nCÁCH LY." : game.Calls != null ? "CÁNH CỬA\nĐÃ MỞ." : game.Relays != null ? "DÒNG ĐIỆN\nVẪN CÒN." : "THANG MÁY\nĐANG CHỜ.", 120, 250, 1620, 228, 90, White, FontStyle.Bold);
+                Label(overlay, game.Core != null
+                    ? "Lõi E–09 đã ngừng hoạt động. Hình ảnh và âm thanh của mọi vòng trước chồng lên nhau, rồi các Echo mất ổn định và biến mất, từng bóng một.\n\nTrong tiếng ồn cuối cùng, hệ thống đọc ra một dòng nhật ký: ‘Người quan sát đã được sao chép qua nhiều lần phục dựng cơ sở.’ Cơ sở này chưa bao giờ giam bạn bên trong. Nó đã tái tạo bạn, hết lần này đến lần khác, để có ai đó quan sát nó thất bại. Lần này bạn là người ngắt nguồn."
+                    : game.Breakers != null
+                    ? "Ba nhánh nguồn đã bị cô lập đúng trình tự: một Echo giữ trạm, hai Echo cắt A và B, còn bạn cắt C. Cánh cửa lõi E–09 đã mở và mọi đèn trong khu cấp nguồn chìm vào màu đỏ khẩn cấp.\n\nTrong lồng kính, sinh vật không còn nhìn bạn. Nó nhìn về phía lõi, như thể nó cũng biết ai đang chờ ở đó."
+                    : game.Verify != null
                     ? "Hai Echo thật mang đúng mã đã mở hai điểm kiểm soát, còn những hình chiếu giả vẫn đứng yên trên các bệ không có cảm biến. Dữ liệu về khu cấp nguồn E–09 đã vào sổ tay.\n\nỞ cuối phòng giám sát, hình chiếu cuối cùng quay đầu nhìn bạn rời đi. Nó vẫn chưa nói điều nó định nói."
                     : game.Pump != null
                     ? "Rotor đã quay, hai van giữ áp suất ổn định và nước bắt đầu rút khỏi kho máy bơm. Cửa đến khu mô phỏng đã mở.\n\nTrên đường ống phía trên, tiếng bước chân nặng nề dừng lại ngay trên đầu bạn rồi chầm chậm quay đi."
@@ -920,10 +1069,22 @@ namespace EchoLab.Gameplay
                     : "Lõi cục bộ đã ổn định. Những bản sao ở lại giữ cửa cho bạn.\n\nThang máy nội bộ yêu cầu khôi phục trạm phân phối điện trước khi tiếp tục sơ tán. Màn hình trong cabin báo có bốn người quan sát. Bạn chỉ nhìn thấy một.",
                     130, 535, 1570, 230, 28, Muted);
                 Label(overlay, "VÒNG ĐÃ CHƠI  " + game.LoopNumber + "      /      ECHO  " + game.Recordings.Count + "      /      THỜI GIAN  " + game.SessionTime, 130, 800, 1600, 45, 22, Cyan);
-                if (game.Verify != null)
+                if (game.Core != null)
                 {
-                    Button(overlay, "CHƠI LẠI LEVEL 08", 130, 910, 880, 70, game.StartNewGame, true);
+                    Button(overlay, "CHƠI LẠI LEVEL 10", 130, 910, 880, 70, game.StartNewGame, true);
                     Button(overlay, "MENU CHÍNH", 1110, 910, 650, 70, game.ReturnToMenu);
+                }
+                else if (game.Breakers != null)
+                {
+                    Button(overlay, "TIẾP TỤC  /  LEVEL 10    →", 130, 910, 650, 70, () => game.StartLevel(10), true);
+                    Button(overlay, "CHƠI LẠI LEVEL 09", 810, 910, 440, 70, game.StartNewGame);
+                    Button(overlay, "MENU CHÍNH", 1280, 910, 480, 70, game.ReturnToMenu);
+                }
+                else if (game.Verify != null)
+                {
+                    Button(overlay, "TIẾP TỤC  /  LEVEL 09    →", 130, 910, 650, 70, () => game.StartLevel(9), true);
+                    Button(overlay, "CHƠI LẠI LEVEL 08", 810, 910, 440, 70, game.StartNewGame);
+                    Button(overlay, "MENU CHÍNH", 1280, 910, 480, 70, game.ReturnToMenu);
                 }
                 else if (game.Pump != null)
                 {
@@ -980,7 +1141,7 @@ namespace EchoLab.Gameplay
         private void DrawCredits()
         {
             Label(overlay, "ECHO LAB  /  ĐỒ ÁN LẬP TRÌNH GAME", 130, 190, 1630, 95, 53, White, FontStyle.Bold);
-            Label(overlay, "Game giải đố kinh dị góc nhìn thứ nhất với ghi/phát lại hành động và AI NavMesh.\n\nÝ tưởng & kịch bản: tài liệu thiết kế ECHO LAB của nhóm.\nNền tảng: Unity 6.3 LTS, URP, Input System, AI Navigation.\nÂm thanh nền: tổng hợp riêng. Tiếng quái vật: NaturesTemper / High Quality Monster Screech (CC0), phối lại cho game.\n\nTài nguyên: Axel Kulomaa, Madduck, bitkiln, Quaternius, City Building Game Art, codeinfernogames, nisu. Giữ nguyên giấy phép đi kèm.\n\nTám màn: Tỉnh thức / Dòng điện cuối cùng / Tiếng gọi trong bóng tối / Buồng cách ly / Những con số bị che giấu / Hành lang ánh sáng / Dưới mực nước / Người quan sát giả. Tối đa 3 Echo mỗi màn, vòng lặp 90 giây và hướng dẫn tiếng Việt. Bản ghi không được giữ khi đổi màn hoặc thoát game.", 130, 355, 1610, 470, 27, Muted);
+            Label(overlay, "Game giải đố kinh dị góc nhìn thứ nhất với ghi/phát lại hành động và AI NavMesh.\n\nÝ tưởng & kịch bản: tài liệu thiết kế ECHO LAB của nhóm.\nNền tảng: Unity 6.3 LTS, URP, Input System, AI Navigation.\nÂm thanh nền: tổng hợp riêng. Tiếng quái vật: NaturesTemper / High Quality Monster Screech (CC0), phối lại cho game.\n\nTài nguyên: Axel Kulomaa, Madduck, bitkiln, Quaternius, City Building Game Art, codeinfernogames, nisu. Giữ nguyên giấy phép đi kèm.\n\nChín màn: Tỉnh thức / Dòng điện cuối cùng / Tiếng gọi trong bóng tối / Buồng cách ly / Những con số bị che giấu / Hành lang ánh sáng / Dưới mực nước / Người quan sát giả / Tắt từng nhịp thở / Khoảnh khắc cuối cùng. Tối đa 3 Echo mỗi màn, vòng lặp 90 giây và hướng dẫn tiếng Việt. Bản ghi không được giữ khi đổi màn hoặc thoát game.", 130, 355, 1610, 470, 27, Muted);
             Button(overlay, "←  QUAY LẠI", 130, 928, 610, 58, () => { menuPage = "main"; RefreshPhase(); });
         }
 

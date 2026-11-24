@@ -115,6 +115,19 @@ namespace EchoLab.Editor
                     new EditorBuildSettingsScene(EchoSceneCatalog.Level04Path, true), new EditorBuildSettingsScene(EchoSceneCatalog.Level05Path, true),
                     new EditorBuildSettingsScene(EchoSceneCatalog.Level06Path, true), new EditorBuildSettingsScene(EchoSceneCatalog.Level07Path, true),
                     new EditorBuildSettingsScene(EchoSceneCatalog.Level08Path, true) };
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(EchoSceneCatalog.Level09Path) != null)
+                EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(Menu, true), new EditorBuildSettingsScene(Level01, true),
+                    new EditorBuildSettingsScene(EchoSceneCatalog.Level02Path, true), new EditorBuildSettingsScene(EchoSceneCatalog.Level03Path, true),
+                    new EditorBuildSettingsScene(EchoSceneCatalog.Level04Path, true), new EditorBuildSettingsScene(EchoSceneCatalog.Level05Path, true),
+                    new EditorBuildSettingsScene(EchoSceneCatalog.Level06Path, true), new EditorBuildSettingsScene(EchoSceneCatalog.Level07Path, true),
+                    new EditorBuildSettingsScene(EchoSceneCatalog.Level08Path, true), new EditorBuildSettingsScene(EchoSceneCatalog.Level09Path, true) };
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(EchoSceneCatalog.Level10Path) != null)
+                EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(Menu, true), new EditorBuildSettingsScene(Level01, true),
+                    new EditorBuildSettingsScene(EchoSceneCatalog.Level02Path, true), new EditorBuildSettingsScene(EchoSceneCatalog.Level03Path, true),
+                    new EditorBuildSettingsScene(EchoSceneCatalog.Level04Path, true), new EditorBuildSettingsScene(EchoSceneCatalog.Level05Path, true),
+                    new EditorBuildSettingsScene(EchoSceneCatalog.Level06Path, true), new EditorBuildSettingsScene(EchoSceneCatalog.Level07Path, true),
+                    new EditorBuildSettingsScene(EchoSceneCatalog.Level08Path, true), new EditorBuildSettingsScene(EchoSceneCatalog.Level09Path, true),
+                    new EditorBuildSettingsScene(EchoSceneCatalog.Level10Path, true) };
             AssetDatabase.SaveAssets();
             EditorSceneManager.OpenScene(Menu);
             if (SceneView.lastActiveSceneView != null) SceneView.lastActiveSceneView.LookAt(new Vector3(0, 1, 25), Quaternion.Euler(65, 0, 0), 37);

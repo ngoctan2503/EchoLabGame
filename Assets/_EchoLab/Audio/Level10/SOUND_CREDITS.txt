@@ -1,0 +1,25 @@
+ECHO LAB Level 10 / The core
+All Level 10 clips are original synthesized sound design (Tools/GenerateLevel10Audio.py).
+Creature growl and detection sting reuse Level02 clips (NaturesTemper, CC0). Capture screech is the approved Level01 clip.
+All generated files are stereo PCM16, 22050 Hz.
+
+[
+  {
+    "clip": "L10_RoomTone",
+    "seconds": 32.0,
+    "peak": 0.62,
+    "loop": true
+  },
+  {
+    "clip": "L10_Tension",
+    "seconds": 32.0,
+    "peak": 0.58,
+    "loop": true
+  },
+  {
+    "clip": "L10_Pursuit",
+    "seconds": 16.0,
+    "peak": 0.78,
+    "loop": true
+  }
+]

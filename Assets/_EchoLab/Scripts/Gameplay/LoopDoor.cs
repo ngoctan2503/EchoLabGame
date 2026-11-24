@@ -3,7 +3,7 @@ using UnityEngine.AI;
 
 namespace EchoLab.Gameplay
 {
-    public enum DoorRule { Access, EchoPlate, Escape, Breach, Chamber, Verified }
+    public enum DoorRule { Access, EchoPlate, Escape, Breach, Chamber, Verified, Branch, Core }
 
     public sealed class LoopDoor : MonoBehaviour
     {
@@ -31,7 +31,9 @@ namespace EchoLab.Gameplay
                 : rule == DoorRule.EchoPlate ? game.Powered && plate != null && plate.Occupied
                 : rule == DoorRule.Breach ? game.Relays != null && game.Relays.Hunting
                 : rule == DoorRule.Chamber ? game.Chamber != null && game.Chamber.DoorOpen(chamberIndex)
-                : rule == DoorRule.Verified ? game.Verify != null && game.Verify.GateOpen(chamberIndex) : game.EscapeUnlocked);
+                : rule == DoorRule.Verified ? game.Verify != null && game.Verify.GateOpen(chamberIndex)
+                : rule == DoorRule.Branch ? game.Breakers != null && game.Breakers.DoorOpen(chamberIndex)
+                : rule == DoorRule.Core ? game.Core != null && game.Core.DoorOpen(chamberIndex) : game.EscapeUnlocked);
             if (open != IsOpen)
             {
                 IsOpen = open;
