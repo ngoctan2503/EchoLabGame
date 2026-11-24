@@ -86,3 +86,31 @@ Commit cả source asset và .meta. Library, Temp, Logs, UserSettings và Builds
 Các thay đổi package MCP có sẵn trước lượt hoàn thiện này được giữ nguyên.
 Giữ nguyên giấy phép trong Assets/ThirdParty/HorrorCollection/THIRD_PARTY_NOTICES.txt.
 Không phân phối lại các asset bên thứ ba dưới dạng bộ tài nguyên độc lập.
+
+LICENSE
+Mã nguồn, scene, thiết kế màn chơi, script sinh âm thanh và tài liệu do dự án ECHO LAB tạo ra được phát hành theo giấy phép MIT (xem file LICENSE).
+Giấy phép này KHÔNG áp dụng cho tài nguyên bên thứ ba; mỗi tài nguyên giữ giấy phép riêng ghi bên dưới.
+
+CREDITS
+Tác giả dự án: ngoctan2503 (thiết kế, lập trình, dựng màn chơi và âm thanh).
+Khởi đầu: bộ khung dự án Unity và bộ điều khiển FPS ban đầu do QuanLV2k5 thực hiện; bạn đã đồng ý cho tác giả tách ra phát triển repository riêng. Cảm ơn bạn.
+Phát triển với sự hỗ trợ của Claude (Anthropic) trong lập trình, dựng scene và kiểm thử.
+Thiết kế hệ thống giải đố 10 level: tài liệu "ECHO LAB - Thiết kế hệ thống giải đố 10 level.docx" kèm trong repository.
+
+Tài nguyên bên thứ ba (chi tiết trong Assets/ThirdParty/HorrorCollection/THIRD_PARTY_NOTICES.txt):
+- Axel Kulomaa, Modular Concrete Interior 3D, CC0. https://axel-kulomaa.itch.io/modular-concrete-interior
+- Madduck, Free Modular 3D hospital environment. https://madduck.itch.io/modular-3d-hospital-environment
+  Được dùng và chỉnh sửa trong game; KHÔNG được phân phối riêng như tài nguyên.
+- bitkiln, PSX Horror FPS Kit Free Sampler (đèn pin và tay). https://bitkiln.itch.io/psx-horror-fps-kit-free-sampler
+  Xem FirstPerson/LICENSE.txt; không được phân phối riêng như tài nguyên.
+- Quaternius, Animated Human, CC0. https://opengameart.org/content/animated-human-low-poly
+- City Building Game Art / HorrorGameMaker.com, 3D Horror Game Monster, CC0. https://opengameart.org/content/3d-horror-game-monster
+- codeinfernogames, 3d Keycard, CC0. https://opengameart.org/content/3d-keycard
+- nisu, Scifi Generator, CC0. https://opengameart.org/content/scifi-generator
+- a52 / rubberduck / Yughues, PBR Industrial Asset Pack. https://opengameart.org/content/pbr-industrial-asset-pack
+- Adobe Mixamo (nhân vật Remy và chuyển động), theo điều khoản Mixamo. https://www.mixamo.com/ (xem Assets/_EchoLab/Art/CharacterUpgrade/ASSET_SOURCES.txt)
+- NaturesTemper, High Quality Monster Screech, CC0 1.0. https://freesound.org/people/NaturesTemper/sounds/518297/
+- Blender 4.5 LTS và mcp-for-blender (ahujasid), công cụ dựng mô hình. https://github.com/ahujasid/mcp-for-blender
+Âm nền, căng thẳng, truy đuổi và hiệu ứng khác do dự án tự tổng hợp bằng Python/NumPy (thư mục Tools).
+
+Lưu ý khi công khai repository: tài nguyên Madduck và bitkiln không được phân phối riêng, nên cân nhắc giữ repository ở chế độ private hoặc loại các tài nguyên đó trước khi public.
