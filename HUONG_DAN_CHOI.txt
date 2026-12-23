@@ -1,99 +1,23 @@
-ECHO LAB — HƯỚNG DẪN CHO NGƯỜI MỚI
+ECHO LAB  /  SỔ TAY NGƯỜI CHƠI
 
-CHỌN MÀN
-MainMenu → Bắt đầu thí nghiệm: Level 1 / Tỉnh thức, hướng dẫn chi tiết ngay bên dưới.
-MainMenu → Chọn màn → 02: Level 2 / Dòng điện cuối cùng.
-Level 2 dùng relay A → B → C; xem Documentation/LEVEL02_HUONG_DAN.txt hoặc bốn trang H trong game.
-Hoàn thành Level 1 có nút Tiếp tục sang Level 2. Echo được tạo riêng cho từng màn.
+Mở EchoLab.exe, chọn Dễ, Trung bình hoặc Khó để bắt đầu ở khu y tế. Đóng sổ bằng H, Esc hoặc nút Đóng sổ.
+WASD di chuyển. Di chuột để quan sát. Giữ Shift trái để chạy. Nhấn F bật hoặc tắt đèn pin.
+Nhìn vào vật ở gần, nhấn E để tương tác. H mở lại ghi chú. M xem sơ đồ và vị trí của bạn.
+Esc tạm dừng, đổi độ khó, chỉnh âm lượng, độ nhạy chuột, góc nhìn, bỏ Echo cuối hoặc chọn một trong 5 màn.
 
-MỤC TIÊU
-Thoát khỏi phòng thí nghiệm bằng cách phối hợp với ba bản sao thời gian của chính mình.
-Mỗi vòng kéo dài 90 giây. Bạn có thể kết thúc sớm bằng cách giữ R hơn một giây.
-Không cần phản xạ nhanh: quan sát đường đi, ghi lại hành động, rồi dùng Echo ở vòng sau.
+MÀN 1
+Tìm hai phiếu trong khu y tế. Khi đọc phiếu, nội dung sẽ nằm trong sổ. Dùng dữ kiện để suy ra thứ tự ba chỉ số trên tủ.
+Mở tủ, nhặt linh kiện bên trong rồi dùng máy ECHO ở sảnh. Đồng hồ 90 giây bắt đầu khi bạn lắp linh kiện.
+Đứng trên bệ A rồi giữ R một giây. Bản sao sẽ đi theo đường bạn đã đi và giữ bệ khi bạn rời đi.
+Tìm máy liên động và kiểm tra trạng thái trước khi mở cửa. Đi qua cửa thoát để kết thúc màn.
 
-BẮT ĐẦU
-Mở game → Bắt đầu thí nghiệm → đọc ba bước giới thiệu → Tôi đã hiểu.
-Hỗ trợ người mới được bật mặc định trong Cài đặt. Đồng hồ không chạy trong menu/hướng dẫn.
-Nhấp vào Game view nếu chạy trong Unity mà chuột chưa được khóa.
-
-ĐIỀU KHIỂN
-W A S D       Đi bộ
-Chuột         Quan sát
-Shift trái    Chạy (gây tiếng động lớn)
-E             Tương tác: nhìn dấu + vào vật trong phạm vi 3 mét
-F             Bật/tắt đèn pin (không giới hạn pin)
-Giữ R         Lưu Echo và bắt đầu vòng tiếp theo
-H             Sổ tay với bốn trang hướng dẫn
-M             Sơ đồ phòng thí nghiệm và ví dụ giải câu đố
-Esc           Tạm dừng hoặc đóng tư liệu/hướng dẫn
-
-HIỂU VỀ ECHO
-- Hệ thống ghi lại vị trí, góc nhìn và tương tác thành công theo thời điểm.
-- Sau reset, Echo thực hiện lại tuyến đường và kích hoạt thiết bị đúng thời điểm đã ghi.
-- Khi hết bản ghi, Echo đứng yên ở vị trí cuối đến hết vòng 90 giây.
-- Để Echo giữ bàn đạp: bước hẳn lên mặt bàn đạp, đợi đèn đổi màu rồi giữ R.
-- Mỗi bản ghi có màu riêng. HUD ở cạnh dưới cho biết Echo đang phát lại hay giữ vị trí.
-- Tối đa ba Echo. Khi đủ ba, reset tiếp tục dùng ba bản ghi hiện tại, không tự xóa bản cũ.
-- Nếu ghi nhầm, Esc → Bỏ Echo cuối & ghi lại. Thao tác này reset vòng hiện tại.
-- Nếu bị bắt, bản ghi đang dở bị bỏ. Các Echo đã hoàn thành vẫn được giữ để thử lại.
-- Nguồn điện, cửa, báo động, quái vật và thẻ từ trở về trạng thái đầu mỗi vòng.
-- Echo có thể bật nguồn và quét cửa từ dữ liệu cũ; bạn vẫn phải nhặt lại thẻ để dùng máy tính cuối.
-- Tiến trình Echo chỉ được giữ trong phiên chơi. Về menu/chơi mới/thoát game sẽ bắt đầu lại.
-
-BẢY KHU VỰC
-01 Phòng tỉnh        Máy phát điện, bàn có thẻ từ, cửa an ninh.
-02 Buồng cộng hưởng  Bàn đạp 01 giữ cửa 02.
-03 Điều khiển        Báo động bên trái và tư liệu về sinh vật.
-04 Cách ly           Sinh vật tuần tra. Có vách máy để che tầm nhìn.
-05 Nghiên cứu        Tiếp tục lối tránh ở bên phải, dẫn đến lõi.
-06 Lõi thời gian     Bàn đạp A bên trái, B bên phải, máy tính ở giữa.
-07 Lối thoát         Đi về phía ánh sáng sau khi đồng bộ lõi.
-
-VÍ DỤ HOÀN THÀNH QUA BỐN VÒNG (CÓ TIẾT LỘ LỜI GIẢI)
-Vòng 1:
-1. Tới máy phát điện bên trái phòng đầu, nhìn nút điều khiển rồi nhấn E.
-2. Nhặt thẻ từ phát sáng trên bàn bên phải.
-3. Dùng E tại đầu đọc bên phải cửa an ninh 01.
-4. Qua cửa, đứng lên bàn đạp 01 màu xanh trong buồng cộng hưởng.
-5. Giữ R để lưu Echo số 1 giữ cửa 02.
-
-Vòng 2:
-1. Nhặt lại thẻ từ. Echo số 1 sẽ khởi động nguồn và mở cửa an ninh theo bản ghi trước.
-2. Chờ Echo đi lên bàn đạp 01, rồi qua cửa cộng hưởng.
-3. Bật báo động màu đỏ bên trái phòng điều khiển.
-4. Đi qua cửa giữa rồi di chuyển sang lối phải, nấp sau các vách máy khi cần.
-5. Qua phòng nghiên cứu, tới lõi, đứng trên bàn đạp A bên trái rồi giữ R.
-Echo số 2 sẽ tự bật báo động, vượt khu cách ly và giữ A trong vòng sau.
-
-Vòng 3:
-1. Nhặt thẻ từ, chờ Echo giữ cửa và bật báo động.
-2. Đi bộ theo lối phải qua khu cách ly.
-3. Tới lõi, đứng trên bàn đạp B bên phải rồi giữ R.
-
-Vòng 4:
-1. Nhặt lại thẻ từ. Theo nhịp của các Echo qua những khu vực đã biết.
-2. Chờ Echo số 2 và 3 giữ A và B cùng lúc. HUD hiển thị hai chấm sáng.
-3. Nhìn vào máy tính trước lõi ở giữa phòng và nhấn E để đồng bộ.
-4. Đồng hồ dừng, sinh vật ngừng truy đuổi, cửa thoát mở.
-5. Đi qua cửa về phía nguồn sáng để xem đoạn kết.
-
-MẸO TRÁNH SINH VẬT
-Sinh vật nghe tiếng chân, tiếng chạy, báo động và tiếng của Echo.
-Báo động thu hút nó về bên trái nhưng không vô hiệu hóa thị giác.
-Đi bộ theo lối phải; không chạy sát sinh vật. Nấp sau khối máy khi có cảnh báo.
-Khi bị phát hiện, sinh vật sẽ bất ngờ lao sát màn hình trong một khoảnh khắc.
-Sau màn hù ngắn, bạn vẫn có thể chạy trốn: rời khu cách ly/nghiên cứu (khu vực 04–05) và dùng vách máy che tầm nhìn.
-Đồng hồ, Echo và sinh vật đều dừng trong lúc hù; thời gian chơi không bị mất.
-Nếu sinh vật bắt kịp, màn hù dài hơn xuất hiện rồi Game Over. Chọn Thử lại để giữ các Echo đã hoàn thành.
-Nhịp trầm và nhịp đập dồn tăng lên khi nguy hiểm. Tiếng động xa/hơi thở tạo không khí; hãy quan sát cả cảnh báo trên HUD.
-Đừng quên nhịp thời gian: Echo chỉ bật báo động khi đến đúng thời điểm của bản ghi.
-
-KHI GẶP KHÓ KHĂN
-- Không đi được: nhấp vào Game view, đóng menu bằng nút Tiếp tục.
-- Không tương tác: tiến gần hơn, đặt dấu + lên thiết bị, kiểm tra thông báo cần nguồn/thẻ.
-- Cửa 02 đóng: cần có người hoặc Echo đứng đúng trên bàn đạp 01; chờ Echo đến nơi.
-- Không mở được cửa cuối: cả A và B phải đang có người/Echo, nguồn đã bật và bạn có thẻ.
-- Ghi sai: Esc → Bỏ Echo cuối & ghi lại. Không cần làm lại toàn bộ nếu Echo cũ vẫn đúng.
-- Chưa hiểu: nhấn H, xem đủ bốn trang; M mở thẳng trang sơ đồ và gợi ý.
-
-Chúc bạn có một buổi thí nghiệm an toàn. Những phiên bản trước đang chờ bạn.
+TỪ MÀN 2
+Phiếu là manh mối. Hãy thử các thiết bị, quan sát biển báo và xem mục Vật dụng trong sổ.
+Tủ đồ viền vàng có thể trống. Nhấn E để mở, nhắm vào vật và nhấn E để nhặt. Nhìn vào khung tủ rồi nhấn E để đóng.
+Tủ trú ẩn viền xanh có khe nhìn. Nhấn E để mở, nhắm vào vách trong rồi nhấn E để nấp. Di chuột để quan sát, nhấn E để ra. Khi nấp, đèn pin tự tắt và đồng hồ vẫn chạy.
+Ở màn 3, 4 và 5, quái tuần tra ngay khi bạn vào màn. Nếu bị bắt trước khi bật máy ECHO, chọn Thử lại để trở về điểm xuất phát với vật phẩm và tiến độ giải đố hiện có. Đồng hồ chỉ chạy sau khi bạn lắp linh kiện.
+Khi quái quay lưng, nó vẫn có thể nghe tiếng bước chân. Cắt tầm nhìn và đổi hướng khi nó đang kiểm tra vị trí cũ.
+Khi đuổi theo, quái chạy bằng 75%, 100% hoặc 120% tốc độ chạy nước rút của bạn theo độ khó đã chọn.
+Mở sổ hoặc sơ đồ sẽ tạm dừng đồng hồ. Tua không làm mất hồ sơ và vật phẩm trong màn.
+Màn 4 chỉ lưu một Echo trên bệ A. Hai van cần người chơi vận hành trong cùng một vòng. Khi đã có Echo, nhấn Esc và chọn Tua lại vòng / Giữ Echo nếu cần bắt đầu lại vòng hiện tại.
+Bạn có thể chọn lại màn từ Esc. Thao tác này xóa các bản ghi của màn hiện tại.

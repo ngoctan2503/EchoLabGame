@@ -84,8 +84,8 @@ namespace EchoLab.Editor
             if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.StandaloneWindows64)
                 throw new InvalidOperationException("Activate Windows x64 before preparing this release.");
             string[] scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
-            if (scenes.Length == 0 || scenes[0] != "Assets/_EchoLab/Scenes/MainMenu.unity")
-                throw new InvalidOperationException("The enabled scene list must start with MainMenu.");
+            if (!scenes.SequenceEqual(EchoLab.Gameplay.EchoSceneCatalog.LevelPaths))
+                throw new InvalidOperationException("Expected the five campaign scenes in order.");
             if (scenes.Distinct().Count() != scenes.Length || scenes.Any(s => !File.Exists(s)))
                 throw new InvalidOperationException("The enabled scene list has duplicates or missing files.");
             if (!File.Exists(Icon)) throw new FileNotFoundException("Missing approved horror icon", Icon);
@@ -177,7 +177,7 @@ namespace EchoLab.Editor
                 throw new IOException("Build output is incomplete.");
             File.WriteAllText(plan.outputDirectory + "/MO_GAME.txt",
                 "ECHO LAB - Windows x64\n\nMo EchoLab.exe de choi.\nGiu nguyen toan bo thu muc build, gom EchoLab_Data va cac DLL.\n"
-                + "MainMenu va " + (plan.scenes.Length - 1) + " level. Icon kinh di v2.\n"
+                + "ECHO LAB / " + plan.scenes.Length + " level. Icon kinh di v2.\n"
                 + "WASD: di chuyen; chuot: nhin; Shift: chay; E: tuong tac; F: den pin.\n"
                 + "Giu R: luu Echo/reset; H: huong dan; M: so do; Esc: tam dung.\n");
             WriteStatus("SUCCEEDED", "Windows x64 release built successfully.", plan.outputDirectory);

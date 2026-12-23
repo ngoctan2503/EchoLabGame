@@ -53,7 +53,7 @@ namespace EchoLab.Player
         private void Update()
         {
             // WasPressedThisFrame chỉ đổi trạng thái một lần cho mỗi lần nhấn F.
-            if (playerController.HasControl && toggleAction.WasPressedThisFrame()) Toggle();
+            if (!playerController.InsideLocker && playerController.HasControl && toggleAction.WasPressedThisFrame()) Toggle();
         }
 
         private void LateUpdate()

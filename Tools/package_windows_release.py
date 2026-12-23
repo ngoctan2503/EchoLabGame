@@ -22,8 +22,8 @@ for source in (root/'Assets').rglob('*.txt'):
 shutil.copy2(root/'Documentation/AppIcon_EchoLab_v2/ECHO_LAB.ico', output/'ECHO_LAB.ico')
 (output/'HUONG_DAN_MO_GAME.txt').write_text(
     'ECHO LAB — Windows 64-bit\n\n'
-    'Mở EchoLab.exe để chơi. Bản này gồm menu và '+str(len(plan['scenes'])-1)+' level.\n'
-    'Trong menu chọn Bắt đầu hoặc Chọn màn. Đọc hướng dẫn giới thiệu từng màn.\n\n'
+    'Mở EchoLab.exe để chơi. Bản này gồm '+str(len(plan['scenes']))+' màn.\n'
+    'Chọn độ khó để bắt đầu. Nhấn Esc để chọn màn hoặc thay đổi thiết lập.\n\n'
     'WASD: di chuyển; chuột: nhìn; Shift: chạy; E: tương tác; F: đèn pin.\n'
     'Giữ R: lưu Echo và lặp lại; H: sổ tay; M: sơ đồ; Esc: tạm dừng.\n\n'
     'Giữ nguyên toàn bộ thư mục này, gồm EchoLab_Data, UnityPlayer.dll và các file đi kèm.\n'

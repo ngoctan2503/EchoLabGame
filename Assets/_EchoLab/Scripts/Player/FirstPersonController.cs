@@ -39,6 +39,8 @@ namespace EchoLab.Player
         private bool controlEnabled = true;
         private bool skipNextLook = true;
 
+        public float SprintSpeed => sprintSpeed;
+        public bool InsideLocker { get; set; }
         public bool IsSprinting { get; private set; }
         public float ViewPitch => pitch;
         // Standalone FPS test scenes release the cursor themselves; the full game owns its pause menu.
@@ -124,6 +126,7 @@ namespace EchoLab.Player
 
             bool canReadInput = HasControl;
             UpdateMouseLook(canReadInput);
+            if (InsideLocker) { IsSprinting = false; return; }
             UpdateMovement(canReadInput);
         }
 
@@ -161,7 +164,13 @@ namespace EchoLab.Player
             Vector2 mouseDelta = lookAction.ReadValue<Vector2>();
             // Mouse delta đã là dịch chuyển trong frame, không nhân thêm deltaTime.
             transform.Rotate(0f, mouseDelta.x * mouseSensitivity, 0f);
+            if (InsideLocker)
+            {
+                float yaw = Mathf.Clamp(Mathf.DeltaAngle(180,transform.eulerAngles.y),-49,49);
+                transform.rotation = Quaternion.Euler(0,180+yaw,0);
+            }
             pitch = Mathf.Clamp(pitch - mouseDelta.y * mouseSensitivity, -pitchLimit, pitchLimit);
+            if (InsideLocker) pitch = Mathf.Clamp(pitch, -14, 14);
             cameraPivot.localRotation = Quaternion.Euler(pitch, 0f, 0f);
         }
 

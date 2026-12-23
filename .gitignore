@@ -33,6 +33,7 @@ Thumbs.db
 Desktop.ini
 *.tmp
 *.bak
+*.blend[0-9]*
 *.unitypackage
 *.zip
 .env

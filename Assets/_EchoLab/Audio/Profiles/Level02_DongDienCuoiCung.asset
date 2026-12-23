@@ -23,6 +23,14 @@ MonoBehaviour:
   captureStinger: {fileID: 8300000, guid: 7fe081db9ce7ef54f8b1fc58e613e849, type: 3}
   rewindSweep: {fileID: 8300000, guid: d541e6f2669010740a0baf210bdc6651, type: 3}
   alarmPulse: {fileID: 8300000, guid: 0ace33011d7fb5c4c9883c50961e1f8e, type: 3}
+  speakerCall: {fileID: 0}
+  waterLoop: {fileID: 0}
+  pumpLoop: {fileID: 0}
+  beamHum: {fileID: 0}
+  sensorAlarm: {fileID: 0}
+  cipherStinger: {fileID: 0}
+  steamHiss: {fileID: 0}
+  glassSlam: {fileID: 0}
   roomVolume: 0.34
   tensionVolume: 0.37
   pursuitVolume: 0.5

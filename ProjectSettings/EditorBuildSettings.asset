@@ -6,9 +6,6 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/_EchoLab/Scenes/MainMenu.unity
-    guid: 5d7f452086c17a6459861c8a16693df9
-  - enabled: 1
     path: Assets/_EchoLab/Scenes/Levels/Level01_TinhThuc.unity
     guid: 41e53222cb4db9440864cb935b51994b
   - enabled: 1
@@ -23,20 +20,5 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_EchoLab/Scenes/Levels/Level05_NhungConSoBiCheGiau.unity
     guid: 2a7ea22ff55d00d41a25ff4bb6fb0499
-  - enabled: 1
-    path: Assets/_EchoLab/Scenes/Levels/Level06_HanhLangAnhSang.unity
-    guid: 939e9273297cc7d4a8447a259c1ed96d
-  - enabled: 1
-    path: Assets/_EchoLab/Scenes/Levels/Level07_DuoiMucNuoc.unity
-    guid: 4b0a257c10b1d5c479b53360c5e663b8
-  - enabled: 1
-    path: Assets/_EchoLab/Scenes/Levels/Level08_NguoiQuanSatGia.unity
-    guid: 4ef6557d43c84ff4a98c2bb59eefc5f9
-  - enabled: 1
-    path: Assets/_EchoLab/Scenes/Levels/Level09_TatTungNhipTho.unity
-    guid: 4cff8210e498a324e95fa37f2a990327
-  - enabled: 1
-    path: Assets/_EchoLab/Scenes/Levels/Level10_KhoanhKhacCuoiCung.unity
-    guid: 6efe7aaa90b93c444a3a78c5d7318c25
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

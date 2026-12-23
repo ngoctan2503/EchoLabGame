@@ -186,12 +186,11 @@ namespace EchoLab.Gameplay
         private void Update()
         {
             var game = EchoGame.Instance;
-            bool playing = game != null && game.IsPlaying;
+            bool playing = game != null && (game.IsPlaying || game.Phase == GamePhase.Exploring);
             bool paused = !playing;
             foreach (var source in pool) if (paused) source.Pause(); else source.UnPause();
             float suspense = playing ? Mathf.Clamp01(game.monster.Suspicion * 0.9f
-                + (game.Player.transform.position.z > 22 ? 0.4f : 0.08f)
-                + (game.Relays != null ? game.Relays.SequenceStep * 0.12f : 0)
+                + (game.IsPlaying ? .28f : .08f)
                 + (game.Remaining < 20 ? 0.3f : 0f)) : 0;
             bool chasing = playing && game.monster.State == MonsterState.Chase;
             bool scare = game != null && game.Phase == GamePhase.Scare;

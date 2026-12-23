@@ -22,10 +22,10 @@ namespace EchoLab.Gameplay
         private void LateUpdate()
         {
             var game = EchoGame.Instance;
-            bool occupied = game != null && game.IsPlaying && Contains(game.Player.transform.position);
-            if (game != null && game.IsPlaying)
-                foreach (var echo in game.Echoes)
-                    if (echo != null && echo.gameObject.activeSelf && Contains(echo.transform.position)) occupied = true;
+            if (!game || !game.IsPlaying) return;
+            bool occupied = Contains(game.Player.transform.position);
+            foreach (var echo in game.Echoes)
+                if (echo != null && echo.gameObject.activeSelf && Contains(echo.transform.position)) occupied = true;
             SetOccupied(occupied);
         }
 

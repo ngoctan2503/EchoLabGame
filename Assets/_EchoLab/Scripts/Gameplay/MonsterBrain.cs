@@ -10,7 +10,24 @@ namespace EchoLab.Gameplay
     {
         public Transform[] patrolPoints;
         public Transform home;
-        public bool assistMode = true;
+        [Range(2, 10)] public float sightRange = 6f;
+        [Range(20, 130)] public float fieldOfView = 80f;
+
+        public static float ChaseSpeed(float sprint, Difficulty difficulty)
+        {
+            float ratio = difficulty == Difficulty.Easy ? .75f : difficulty == Difficulty.Hard ? 1.2f : 1f;
+            return sprint * ratio;
+        }
+
+        public bool CanSee(Vector3 feet)
+        {
+            Vector3 offset = feet - transform.position;
+            offset.y = 0;
+            if (offset.sqrMagnitude > sightRange * sightRange || offset.sqrMagnitude < .0001f) return false;
+            if (Vector3.Angle(transform.forward, offset) > fieldOfView * .5f) return false;
+            return !Physics.Linecast(transform.position + Vector3.up * 1.55f, feet + Vector3.up * 1.25f,
+                1 << 0, QueryTriggerInteraction.Ignore);
+        }
         public MonsterState State { get; private set; }
         public float Suspicion { get; private set; }
         public bool IsDistracted => State == MonsterState.Investigate;
@@ -24,7 +41,7 @@ namespace EchoLab.Gameplay
         private float smoothSpeed, stepDistance;
         private Light glow;
 
-        public void BeginRelayPursuit()
+        public void Pursue()
         {
             lastKnown = EchoGame.Instance.Player.transform.position;
             lostSight = 0;
@@ -57,22 +74,15 @@ namespace EchoLab.Gameplay
         private void Update()
         {
             var game = EchoGame.Instance;
-            if (game == null || !game.IsPlaying || agent == null || !agent.isOnNavMesh) return;
+            if (game == null || !game.InControl || agent == null || !agent.enabled || !agent.isOnNavMesh) return;
             if (State == MonsterState.Dormant) { agent.isStopped = true; return; }
             agent.isStopped = false;
             stateTime += Time.deltaTime;
             Transform target = game.Player.transform;
             float distance = Vector3.Distance(transform.position, target.position);
-            // The containment gate bounds the creature's territory; the teaching areas stay safe.
-            bool relayHunt = game.Relays != null && game.Relays.Hunting;
-            bool inTerritory = relayHunt || (game.CreatureSealed ? false : game.Calls != null ? game.Calls.InTerritory(target.position)
-                : game.Relays == null && target.position.z > 25f && target.position.z < 41f);
-            Vector3 toPlayer = target.position + Vector3.up * 1.2f - (transform.position + Vector3.up * 1.5f);
-            bool visible = inTerritory && distance < (assistMode ? 8f : 11f)
-                && (distance < 2.6f || Vector3.Angle(transform.forward, toPlayer) < 52f)
-                && !Physics.Linecast(transform.position + Vector3.up * 1.5f, target.position + Vector3.up * 1.2f,
-                    1 << 0, QueryTriggerInteraction.Ignore);
-            Suspicion = Mathf.MoveTowards(Suspicion, visible ? 1 : 0, Time.deltaTime / (visible ? (assistMode ? 1.2f : 0.65f) : 2f));
+            float chaseSpeed = ChaseSpeed(game.Player.SprintSpeed, EchoGame.Mode);
+            bool visible = game.Lab.ActiveCreature && !game.Hideout && CanSee(target.position);
+            Suspicion = Mathf.MoveTowards(Suspicion, visible ? 1 : 0, Time.deltaTime / (visible ? 1.05f : 1.5f));
             if (visible)
             {
                 lastKnown = target.position;
@@ -83,31 +93,36 @@ namespace EchoLab.Gameplay
 
             if (State == MonsterState.Chase)
             {
-                if (relayHunt) { lastKnown = target.position; lostSight = 0; }
-                agent.speed = assistMode ? 3.25f : 4.2f;
+                agent.speed = chaseSpeed;
                 Navigate(lastKnown);
-                if (inTerritory && distance < 1.15f) game.Lose(game.Calls != null ? game.Calls.FailureReason(true) : relayHunt
-                    ? "Sinh vật đã bắt kịp bạn. Sau khi C sáng xanh, giữ Shift chạy thẳng theo đèn xanh đến thang máy."
-                    : "Sinh vật đã bắt được bạn. Đi bộ để giảm tiếng động và dùng báo động để dẫn nó sang trái.");
-                if (!inTerritory || lostSight > 3.5f) ChangeState(MonsterState.Search);
+                if (visible && distance < 1.15f) game.Lose();
+                if (!visible && (lostSight > 2.5f || Vector3.Distance(transform.position,lastKnown) < 1f))
+                    ChangeState(MonsterState.Search);
             }
             else if (State == MonsterState.Investigate)
             {
-                agent.speed = 2.5f;
+                agent.speed = chaseSpeed * .55f;
                 Navigate(lastKnown);
-                if (stateTime > 5.5f && !agent.pathPending && agent.remainingDistance < 1f) ChangeState(MonsterState.Search);
+                if (stateTime > 8 || (stateTime > 1 && !agent.pathPending && agent.remainingDistance < 1f))
+                    ChangeState(MonsterState.Search);
             }
             else if (State == MonsterState.Search)
             {
-                agent.speed = 1.6f;
-                if (!agent.pathPending && agent.remainingDistance < 0.6f) transform.Rotate(0, 45f * Time.deltaTime, 0);
-                if (stateTime > 5f) ChangeState(MonsterState.Patrol);
+                agent.speed = chaseSpeed * .35f;
+                if (stateTime < 2 && Vector3.Distance(transform.position,lastKnown) > 1.2f)
+                    Navigate(lastKnown);
+                else
+                {
+                    if (agent.hasPath) agent.ResetPath();
+                    transform.Rotate(0, 85f * Time.deltaTime, 0);
+                }
+                if (stateTime > 6) ChangeState(MonsterState.Patrol);
             }
             else if (patrolPoints != null && patrolPoints.Length > 0)
             {
-                agent.speed = 1.45f;
+                agent.speed = chaseSpeed * .32f;
                 Navigate(patrolPoints[patrolIndex].position);
-                if (!agent.pathPending && agent.remainingDistance < 0.65f)
+                if (Vector3.Distance(transform.position,patrolPoints[patrolIndex].position) < .8f)
                     patrolIndex = (patrolIndex + 1) % patrolPoints.Length;
             }
             UpdateLocomotion();
@@ -155,7 +170,7 @@ namespace EchoLab.Gameplay
             smoothSpeed = Mathf.MoveTowards(smoothSpeed, speed, 6f * Time.deltaTime);
             if (animator != null)
             {
-                animator.speed = 1f;
+                animator.speed = Mathf.Clamp(smoothSpeed / 3.6f, 1f, 1.6f);
                 animator.SetFloat("Speed", smoothSpeed);
             }
             if (speed < 0.3f) { stepDistance = 0f; return; }
@@ -184,10 +199,9 @@ namespace EchoLab.Gameplay
 
         public void Hear(Vector3 point, float radius)
         {
-            if (State == MonsterState.Chase || State == MonsterState.Dormant) return;
+            if (State == MonsterState.Chase || State == MonsterState.Dormant || !isActiveAndEnabled) return;
             var level = EchoGame.Instance;
-            if (level != null && level.CreatureSealed) return;
-            if (level != null && level.Calls != null ? !level.Calls.InTerritory(point) : point.z < 23 || point.z > 41) return;
+            if (level == null || !level.InControl || !level.Lab.ActiveCreature) return;
             if (Vector3.Distance(transform.position, point) > radius) return;
             // A persistent alarm remains more salient than a nearby soft footstep. Visual contact still wins.
             if (Time.time < noisePriorityUntil && radius < noisePriority) return;

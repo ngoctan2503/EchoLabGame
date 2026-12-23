@@ -1,9 +1,0 @@
-
-File                   Unchanged
-----                   ---------
-Level01_TinhThuc.unity      True
-MainMenu.unity              True
-Level01_TinhThuc.asset      True
-BUILD-INFO.txt              True
-
-
